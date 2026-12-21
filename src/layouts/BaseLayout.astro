@@ -1,35 +1,79 @@
 ---
 import "../styles/global.css";
+import { Font } from "astro:assets";
 import { SITE_DESCRIPTION, SITE_TITLE, profile } from "../consts";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Absolute or root-relative URL of the social preview image. */
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  /** Overrides the canonical URL, e.g. for posts republished from elsewhere. */
+  canonicalUrl?: string;
+  publishedTime?: Date;
+  tags?: string[];
 }
 
 const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
+  image = "/og-default.png",
+  imageAlt = `${SITE_TITLE}: ${SITE_DESCRIPTION}`,
+  type = "website",
+  canonicalUrl,
+  publishedTime,
+  tags = [],
 } = Astro.props;
 
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const currentPath = Astro.url.pathname;
+const pageUrl = new URL(currentPath, Astro.site).href;
+const canonical = canonicalUrl ?? pageUrl;
+const imageUrl = new URL(image, Astro.site).href;
 const cloudflareAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
 const cloudflareBeaconConfig = JSON.stringify({ token: cloudflareAnalyticsToken });
+
+const navItems = [
+  { href: "/blog/", label: "Writing" },
+  { href: "/about/", label: "About" },
+];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0d0f12" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE}: Writing`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
+
     {
       cloudflareAnalyticsToken && (
         <script
@@ -41,8 +85,8 @@ const cloudflareBeaconConfig = JSON.stringify({ token: cloudflareAnalyticsToken 
     }
     <script is:inline>
       const storedTheme = localStorage.getItem("theme");
-      const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-      const theme = storedTheme || (prefersLight ? "light" : "dark");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = storedTheme || (prefersDark ? "dark" : "light");
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
     </script>
@@ -51,16 +95,27 @@ const cloudflareBeaconConfig = JSON.stringify({ token: cloudflareAnalyticsToken 
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label={`${SITE_TITLE} home`}>
-          <span class="brand-mark">IP</span>
+        <a class="brand" href="/" aria-label={`${SITE_TITLE}, home`}>
+          <span class="brand-mark" aria-hidden="true">IP</span>
           <span class="brand-name">{SITE_TITLE}</span>
         </a>
         <div class="nav-actions">
-          <div class="nav-links">
-            <a class="nav-link" href="/blog/" aria-current={currentPath.startsWith("/blog") ? "page" : undefined}>Blog</a>
-            <a class="nav-link" href="/about/" aria-current={currentPath.startsWith("/about") ? "page" : undefined}>About</a>
-          </div>
-          <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+          <ul class="nav-links">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    class="nav-link"
+                    href={item.href}
+                    aria-current={currentPath.startsWith(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
             <svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20.5 14.4A8 8 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"></path>
             </svg>
@@ -79,12 +134,13 @@ const cloudflareBeaconConfig = JSON.stringify({ token: cloudflareAnalyticsToken 
 
     <footer class="site-footer">
       <div class="footer-inner shell">
-        <span>© {new Date().getFullYear()} {profile.name}.</span>
-        <div class="footer-links">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={`mailto:${profile.email}`}>Email</a>
-        </div>
+        <span>© {new Date().getFullYear()} {profile.name} · Amsterdam</span>
+        <ul class="footer-links">
+          <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href={`mailto:${profile.email}`}>Email</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
       </div>
     </footer>
 
@@ -92,7 +148,7 @@ const cloudflareBeaconConfig = JSON.stringify({ token: cloudflareAnalyticsToken 
       const toggle = document.querySelector("[data-theme-toggle]");
 
       toggle?.addEventListener("click", () => {
-        const currentTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+        const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
         const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
         document.documentElement.dataset.theme = nextTheme;

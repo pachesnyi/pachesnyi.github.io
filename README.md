@@ -25,6 +25,14 @@ draft: false
 ---
 ```
 
+Optional frontmatter: `updatedDate`, `authors`, `cover` + `coverAlt` (used as the social preview image), and `canonicalUrl` for posts first published elsewhere (sets `<link rel="canonical">`).
+
+Tags get their own pages at `/blog/tags/<tag>/`. The RSS feed is at `/rss.xml` and the sitemap at `/sitemap-index.xml`.
+
+## Design
+
+Fonts (Newsreader + Inter) come from Fontsource via Astro's Fonts API and are downloaded at build time. Colours and spacing are CSS variables at the top of `src/styles/global.css`. `public/og-default.png` is the social preview for pages without a cover.
+
 ## Deployment
 
 The site is static and can be deployed to GitHub Pages or Netlify.

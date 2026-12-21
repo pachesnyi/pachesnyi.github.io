@@ -1,6 +1,6 @@
 export const SITE_TITLE = "Ivan Pachesnyi";
 export const SITE_DESCRIPTION =
-  "Senior software engineer and tech lead focused on AI workflows, frontend platforms, and scalable product systems.";
+  "Senior software engineer and tech lead in Amsterdam. Frontend platforms, AI-assisted engineering workflows, and software that holds up in production.";
 
 export const profile = {
   name: "Ivan Pachesnyi",
