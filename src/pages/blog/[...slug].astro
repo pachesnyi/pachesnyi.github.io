@@ -1,10 +1,14 @@
 ---
-import { getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import PostCard from "../../components/PostCard.astro";
+import TagList from "../../components/TagList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { profile } from "../../consts";
+import { formatDate, getPublishedPosts, readingTime } from "../../utils/posts";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("blog")).filter((post) => !post.data.draft);
+  const posts = await getPublishedPosts();
 
   return posts.map((post) => ({
     params: { slug: post.id },
@@ -13,62 +17,123 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
-const published = post.data.pubDate.toLocaleDateString("en", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
+const { Content, headings } = await render(post);
+const { title, description, pubDate, tags, authors, canonicalUrl, cover, coverAlt } = post.data;
 
-const wordCount = post.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
-const readingTime = Math.max(1, Math.ceil(wordCount / 200));
-const authors = post.data.authors;
+const toc = headings.filter((heading) => heading.depth === 2);
+const coAuthors = authors.filter((author) => author !== profile.name);
+const source = canonicalUrl ? new URL(canonicalUrl) : undefined;
+const sourceName = source?.hostname.endsWith("substack.com") ? "Substack" : source?.hostname;
+
+const socialImage = cover
+  ? (await getImage({ src: cover, width: 1200, format: "jpeg" })).src
+  : undefined;
+
+const morePosts = (await getPublishedPosts()).filter((other) => other.id !== post.id).slice(0, 2);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
-  <article class="page shell article">
-    {
-      post.data.cover && (
-        <Image
-          class="article-cover"
-          src={post.data.cover}
-          alt={post.data.coverAlt ?? post.data.title}
-          widths={[480, 720, 960]}
-          sizes="(max-width: 720px) 100vw, 680px"
-          loading="eager"
-        />
-      )
-    }
-    <header class="article-header">
-      <p class="eyebrow">Article</p>
-      <h1>{post.data.title}</h1>
-      {post.data.description && <p class="article-lead">{post.data.description}</p>}
-      {authors.length > 0 && <p class="article-byline">By {authors.join(" & ")}</p>}
-      <div class="article-meta">
-        <time datetime={post.data.pubDate.toISOString()}>{published}</time>
-        <span aria-hidden="true">·</span>
-        <span>{readingTime} min read</span>
-      </div>
-      {
-        post.data.canonicalUrl && (
-          <p class="article-source">
-            <em>
-              Originally posted on{" "}
-              <a href={post.data.canonicalUrl} target="_blank" rel="noopener noreferrer">
-                Substack
-              </a>
-              .
-            </em>
-          </p>
-        )
-      }
-      <div class="tag-list" aria-label="Tags">
-        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  image={socialImage}
+  imageAlt={coverAlt}
+  canonicalUrl={canonicalUrl}
+  publishedTime={pubDate}
+  tags={tags}
+>
+  <article class="article">
+    <header class="article-header shell shell--narrow">
+      <TagList tags={tags} />
+      <h1>{title}</h1>
+      {description && <p class="article-lead">{description}</p>}
+      <p class="article-meta meta">
+        {authors.length > 0 && <span class="article-byline">By {authors.join(" & ")}</span>}
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, "long")}</time>
+        <span>{readingTime(post)} min read</span>
+        {
+          source && (
+            <span>
+              Originally on{" "}
+              <a href={canonicalUrl} target="_blank" rel="noopener noreferrer">{sourceName}</a>
+            </span>
+          )
+        }
+      </p>
     </header>
 
-    <div class="prose">
-      <Content />
+    {
+      cover && (
+        <figure class="article-cover shell">
+          <Image
+            src={cover}
+            alt={coverAlt ?? ""}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 960px) 100vw, 960px"
+            loading="eager"
+            fetchpriority="high"
+          />
+          {coverAlt && <figcaption>{coverAlt}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="shell shell--narrow">
+      {
+        toc.length >= 3 && (
+          <nav class="toc" aria-labelledby="toc-title">
+            <p id="toc-title" class="toc-title meta">In this essay</p>
+            <ol>
+              {toc.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="article-footer">
+        {
+          coAuthors.length > 0 && source && (
+            <p>
+              Co-written with {coAuthors.join(" & ")} and first published on{" "}
+              <a href={source.origin} target="_blank" rel="noopener noreferrer">{sourceName === "Substack" ? `${coAuthors[0]}'s Substack` : sourceName}</a>.
+              If you liked it, subscribe there for more.
+            </p>
+          )
+        }
+        <div class="author-card">
+          <span class="brand-mark brand-mark--large" aria-hidden="true">IP</span>
+          <div>
+            <p class="author-name">{profile.name}</p>
+            <p>
+              Senior software engineer and tech lead in Amsterdam, building frontend platforms and
+              AI-assisted engineering workflows. <a href="/about/">More about me</a> ·{" "}
+              <a href="/rss.xml">RSS</a>
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   </article>
+
+  {
+    morePosts.length > 0 && (
+      <section class="section shell" aria-labelledby="more-writing">
+        <div class="section-head">
+          <h2 id="more-writing" class="section-title">More writing</h2>
+          <a class="section-link" href="/blog/">All writing →</a>
+        </div>
+        <div class="post-list">
+          {morePosts.map((other) => <PostCard post={other} />)}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

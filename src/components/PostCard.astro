@@ -1,36 +1,41 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
+import TagList from "./TagList.astro";
+import { formatDate, readingTime, type Post } from "../utils/posts";
 
 interface Props {
-  post: CollectionEntry<"blog">;
+  post: Post;
+  featured?: boolean;
+  headingLevel?: "h2" | "h3";
 }
 
-const { post } = Astro.props;
-const date = post.data.pubDate.toLocaleDateString("en", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-});
+const { post, featured = false, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
 ---
 
-<a class="post-card" href={`/blog/${post.id}/`}>
+<article class:list={["post-card", { "post-card--featured": featured, "post-card--no-cover": !post.data.cover }]}>
   {
     post.data.cover && (
       <Image
         class="post-card-cover"
         src={post.data.cover}
-        alt={post.data.coverAlt ?? post.data.title}
-        widths={[400, 720]}
-        sizes="(max-width: 720px) 100vw, 720px"
+        alt=""
+        widths={[400, 640, 960]}
+        sizes={featured ? "(max-width: 720px) 100vw, 440px" : "(max-width: 720px) 100vw, 280px"}
         loading="lazy"
       />
     )
   }
-  <h3>{post.data.title}</h3>
-  <time class="post-date" datetime={post.data.pubDate.toISOString()}>{date}</time>
-  <p>{post.data.description}</p>
-  <div class="tag-list" aria-label="Tags">
-    {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+  <div class="post-card-body">
+    <p class="meta">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime(post)} min read</span>
+    </p>
+    <Heading class="post-card-title">
+      <a class="post-card-link" href={`/blog/${post.id}/`}>{post.data.title}</a>
+    </Heading>
+    <p class="post-card-description">{post.data.description}</p>
+    <TagList tags={post.data.tags} />
   </div>
-</a>
+</article>

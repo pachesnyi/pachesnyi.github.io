@@ -1,0 +1,41 @@
+---
+import PostCard from "../../../components/PostCard.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getPublishedPosts, tagSlug, type Post } from "../../../utils/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const byTag = new Map<string, { name: string; posts: Post[] }>();
+
+  for (const post of posts) {
+    for (const name of post.data.tags) {
+      const slug = tagSlug(name);
+      const entry = byTag.get(slug) ?? { name, posts: [] };
+      entry.posts.push(post);
+      byTag.set(slug, entry);
+    }
+  }
+
+  return [...byTag].map(([tag, { name, posts }]) => ({
+    params: { tag },
+    props: { name, posts },
+  }));
+}
+
+const { name, posts } = Astro.props;
+const count = `${posts.length} ${posts.length === 1 ? "piece" : "pieces"}`;
+---
+
+<BaseLayout title={`Writing on ${name}`} description={`Essays and notes by Ivan Pachesnyi on ${name}.`}>
+  <div class="page shell">
+    <header class="page-header">
+      <p class="eyebrow"><a href="/blog/">Writing</a> / Topic</p>
+      <h1>{name}</h1>
+      <p class="page-lead">{count} on {name}.</p>
+    </header>
+
+    <div class="post-list">
+      {posts.map((post) => <PostCard post={post} headingLevel="h2" />)}
+    </div>
+  </div>
+</BaseLayout>

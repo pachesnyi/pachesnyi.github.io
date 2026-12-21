@@ -1,0 +1,26 @@
+---
+import { tagSlug } from "../utils/posts";
+
+interface Props {
+  tags: string[];
+  linked?: boolean;
+}
+
+const { tags, linked = true } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="tag-list" aria-label="Tags">
+      {tags.map((tag) => (
+        <li>
+          {linked ? (
+            <a class="tag" href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
+          ) : (
+            <span class="tag">{tag}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}

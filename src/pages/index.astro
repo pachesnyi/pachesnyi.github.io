@@ -1,55 +1,108 @@
 ---
-import { getCollection } from "astro:content";
 import PostCard from "../components/PostCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE_DESCRIPTION, profile } from "../consts";
+import { getPublishedPosts } from "../utils/posts";
 
-const posts = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+const [featured, ...rest] = await getPublishedPosts();
+const morePosts = rest.slice(0, 3);
+
+const highlights = [
+  { value: "10+", label: "years building production software" },
+  { value: "2,100+", label: "daily users on a platform I owned end to end" },
+  { value: "6", label: "industries, from telecom and ad tech to EV platforms" },
+];
+
+const focusAreas = [
+  {
+    title: "AI-assisted engineering",
+    body: "LLM workflows for planning, code review, refactoring and test generation, built so teams can trust what comes out.",
+  },
+  {
+    title: "Frontend platforms",
+    body: "React, Angular and TypeScript foundations: micro-frontends, Module Federation, reusable packages and design systems.",
+  },
+  {
+    title: "Technical leadership",
+    body: "Architecture, team standards, mentoring and cross-team delivery, plus owning what ships after it reaches production.",
+  },
+];
 ---
 
 <BaseLayout description={SITE_DESCRIPTION}>
   <section class="hero shell">
-    <div>
-      <h1>{profile.name}</h1>
-      <p class="hero-copy">
-        Senior software engineer and tech lead in Amsterdam. I build frontend platforms,
-        AI-assisted engineering workflows, and scalable product systems.
-      </p>
-      <p class="hero-copy">
-        Writing about AI workflows, frontend architecture, context engineering, and the practical
-        choices behind software that survives real production use.
-      </p>
-      <div class="intro-links">
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section shell" aria-labelledby="specialization">
-    <div class="section-head">
-      <h2 id="specialization" class="section-title">Focus</h2>
-    </div>
-    <ul class="plain-list">
-      <li><strong>AI workflows:</strong> planning, code review, test generation, transcription analysis, and recommendation systems.</li>
-      <li><strong>Frontend platforms:</strong> React, Angular, Module Federation, micro-frontends, reusable packages, and design systems.</li>
-      <li><strong>Technical leadership:</strong> architecture, delivery, mentoring, frontend standards, and production ownership.</li>
-    </ul>
-  </section>
-
-  <section class="section shell" aria-labelledby="latest-writing">
-    <div class="section-head">
-      <h2 id="latest-writing" class="section-title">Latest Writing</h2>
-    </div>
-    <div class="post-list">
-      {posts.map((post) => <PostCard post={post} />)}
-    </div>
-    <p class="section-note">
-      <a href="/blog/">View all writing →</a>
+    <p class="eyebrow">{profile.role} · Amsterdam</p>
+    <h1 class="hero-title">
+      I build frontend platforms and AI&nbsp;workflows that <em>hold up</em> in production.
+    </h1>
+    <p class="hero-lead">
+      I'm {profile.name}. For more than a decade I've designed and shipped software for telecom,
+      advertising and field operations. Here I write about AI-assisted engineering, frontend
+      architecture, and the practical choices behind software that survives real use.
     </p>
+    <div class="actions">
+      <a class="button button--primary" href="/blog/">Read the writing</a>
+      <a class="button" href="#contact">Get in touch</a>
+    </div>
+
+    <dl class="highlights">
+      {
+        highlights.map((item) => (
+          <div class="highlight">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  {
+    featured && (
+      <section class="section shell" aria-labelledby="latest-writing">
+        <div class="section-head">
+          <h2 id="latest-writing" class="section-title">Latest writing</h2>
+          <a class="section-link" href="/blog/">All writing →</a>
+        </div>
+        <PostCard post={featured} featured />
+        {morePosts.length > 0 && (
+          <div class="post-list post-list--compact">
+            {morePosts.map((post) => <PostCard post={post} />)}
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <section class="section shell" aria-labelledby="focus">
+    <div class="section-head">
+      <h2 id="focus" class="section-title">What I work on</h2>
+      <a class="section-link" href="/about/">More about me →</a>
+    </div>
+    <div class="focus-grid">
+      {
+        focusAreas.map((area) => (
+          <article class="focus-card">
+            <h3>{area.title}</h3>
+            <p>{area.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section shell contact-band" id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title" class="contact-title">Let's talk.</h2>
+      <p>
+        About AI workflows, frontend platforms, something you read here, or a problem you're working
+        on. Email is the fastest way to reach me.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="button button--primary" href={`mailto:${profile.email}`}>Email me</a>
+      <a class="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
   </section>
 </BaseLayout>
