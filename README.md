@@ -31,7 +31,13 @@ Tags get their own pages at `/blog/tags/<tag>/`. The RSS feed is at `/rss.xml` a
 
 ## Design
 
-Fonts (Newsreader + Inter) come from Fontsource via Astro's Fonts API and are downloaded at build time. Colours and spacing are CSS variables at the top of `src/styles/global.css`. `public/og-default.png` is the social preview for pages without a cover.
+Fonts (Darker Grotesque for headings, Mona Sans for text) come from Fontsource via Astro's Fonts API and are downloaded at build time. Colours and spacing are CSS variables at the top of `src/styles/global.css`. `public/og-default.png` is the social preview for pages without a cover.
+
+The animations are plain TypeScript and canvas, in `src/scripts`:
+
+- `char-grid.ts`: the falling code (`RainGrid`) and article covers drawn in characters (`ImageGrid`). Cover data is sampled from each post's `cover` at build time by `src/utils/brightness.ts`.
+- `scenes.ts`: the pictures in "What I do", one per item in the same order as the list in `src/pages/index.astro`.
+- `motion.ts`: the pause button and reduced-motion handling. Set `animated` on `BaseLayout` for any page where something moves by itself.
 
 ## Deployment
 

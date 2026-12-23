@@ -1,0 +1,16 @@
+---
+import { profile } from "../consts";
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <canvas class="rain" data-rain data-fade="top" aria-hidden="true"></canvas>
+  <div class="shell">
+    <h2 id="contact-title" class="display" data-keep="left">Have a problem software might solve?</h2>
+    <p data-keep="left">Tell me what’s going on. Email is the fastest way to reach me.</p>
+    <div class="links">
+      <a class="link" href={`mailto:${profile.email}`} data-keep="left">Email me</a>
+      <a class="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-keep="left">LinkedIn</a>
+      <a class="link" href={profile.github} target="_blank" rel="noopener noreferrer" data-keep="left">GitHub</a>
+    </div>
+  </div>
+</section>

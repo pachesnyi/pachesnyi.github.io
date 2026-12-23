@@ -1,5 +1,5 @@
 ---
-import PostCard from "../../../components/PostCard.astro";
+import PostList from "../../../components/PostList.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getPublishedPosts, tagSlug, type Post } from "../../../utils/posts";
 
@@ -23,19 +23,16 @@ export async function getStaticPaths() {
 }
 
 const { name, posts } = Astro.props;
-const count = `${posts.length} ${posts.length === 1 ? "piece" : "pieces"}`;
+const count = `${posts.length} ${posts.length === 1 ? "article" : "articles"}`;
 ---
 
-<BaseLayout title={`Writing on ${name}`} description={`Essays and notes by Ivan Pachesnyi on ${name}.`}>
+<BaseLayout title={`Articles on ${name}`} description={`Articles by Ivan Pachesnyi on ${name}.`}>
   <div class="page shell">
     <header class="page-header">
-      <p class="eyebrow"><a href="/blog/">Writing</a> / Topic</p>
       <h1>{name}</h1>
-      <p class="page-lead">{count} on {name}.</p>
+      <p class="page-lead">{count} on this topic. <a href="/blog/">See all articles</a></p>
     </header>
 
-    <div class="post-list">
-      {posts.map((post) => <PostCard post={post} headingLevel="h2" />)}
-    </div>
+    <PostList posts={posts} headingLevel="h2" />
   </div>
 </BaseLayout>

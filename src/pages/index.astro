@@ -1,108 +1,92 @@
 ---
-import PostCard from "../components/PostCard.astro";
+import ContactSection from "../components/ContactSection.astro";
+import FeaturedPost from "../components/FeaturedPost.astro";
+import PostList from "../components/PostList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE_DESCRIPTION, profile } from "../consts";
+import { SITE_DESCRIPTION, SITE_TAGLINE, industries, profile } from "../consts";
 import { getPublishedPosts } from "../utils/posts";
 
 const [featured, ...rest] = await getPublishedPosts();
-const morePosts = rest.slice(0, 3);
+const morePosts = rest.slice(0, 4);
 
-const highlights = [
-  { value: "10+", label: "years building production software" },
-  { value: "2,100+", label: "daily users on a platform I owned end to end" },
-  { value: "6", label: "industries, from telecom and ad tech to EV platforms" },
-];
-
-const focusAreas = [
+/** Each item has a matching picture, in this order, in src/scripts/scenes.ts. */
+const services = [
   {
-    title: "AI-assisted engineering",
-    body: "LLM workflows for planning, code review, refactoring and test generation, built so teams can trust what comes out.",
+    title: "Find the problem worth solving",
+    body: "I start with who is stuck, what it costs and what a fix would change. Then we decide what to build, and what not to.",
   },
   {
-    title: "Frontend platforms",
-    body: "React, Angular and TypeScript foundations: micro-frontends, Module Federation, reusable packages and design systems.",
+    title: "Build the software",
+    body: "Web platforms and products, from architecture to release. I go deepest in frontend: React, Angular, TypeScript and design systems.",
   },
   {
-    title: "Technical leadership",
-    body: "Architecture, team standards, mentoring and cross-team delivery, plus owning what ships after it reaches production.",
+    title: "Automate the repeat work",
+    body: "AI workflows for planning, code review, refactoring and testing, with checks built in so a team can trust what comes out.",
+  },
+  {
+    title: "Lead the team through it",
+    body: "Architecture, standards and mentoring, plus responsibility for how things run after release.",
   },
 ];
 ---
 
-<BaseLayout description={SITE_DESCRIPTION}>
-  <section class="hero shell">
-    <p class="eyebrow">{profile.role} · Amsterdam</p>
-    <h1 class="hero-title">
-      I build frontend platforms and AI&nbsp;workflows that <em>hold up</em> in production.
-    </h1>
-    <p class="hero-lead">
-      I'm {profile.name}. For more than a decade I've designed and shipped software for telecom,
-      advertising and field operations. Here I write about AI-assisted engineering, frontend
-      architecture, and the practical choices behind software that survives real use.
-    </p>
-    <div class="actions">
-      <a class="button button--primary" href="/blog/">Read the writing</a>
-      <a class="button" href="#contact">Get in touch</a>
+<BaseLayout description={SITE_DESCRIPTION} animated>
+  <section class="hero">
+    <canvas class="rain" data-rain aria-hidden="true"></canvas>
+    <div class="shell">
+      <h1 class="display" data-keep="left">{SITE_TAGLINE}</h1>
+      <p class="hero-lead" data-keep="left">
+        I’m a senior software engineer and tech lead in Amsterdam, with more than ten years of
+        building production software.
+      </p>
+      <div class="links">
+        <a class="link" href="/blog/" data-keep="left">Read my articles</a>
+        <a class="link" href="#contact" data-keep="left">Get in touch</a>
+      </div>
     </div>
+  </section>
 
-    <dl class="highlights">
-      {
-        highlights.map((item) => (
-          <div class="highlight">
-            <dt>{item.label}</dt>
-            <dd>{item.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+  <section class="section shell" aria-labelledby="services">
+    <h2 id="services" class="section-title">What I do</h2>
+    <div class="services">
+      <canvas class="services-art" data-scenes aria-hidden="true"></canvas>
+      <ul class="services-list">
+        {
+          services.map((service) => (
+            <li data-scene-item>
+              <h3>{service.title}</h3>
+              <p>{service.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   {
     featured && (
-      <section class="section shell" aria-labelledby="latest-writing">
+      <section class="section shell" aria-labelledby="articles">
         <div class="section-head">
-          <h2 id="latest-writing" class="section-title">Latest writing</h2>
-          <a class="section-link" href="/blog/">All writing →</a>
+          <h2 id="articles" class="section-title">Articles</h2>
+          {morePosts.length > 0 && <a class="link" href="/blog/">All articles</a>}
         </div>
-        <PostCard post={featured} featured />
-        {morePosts.length > 0 && (
-          <div class="post-list post-list--compact">
-            {morePosts.map((post) => <PostCard post={post} />)}
-          </div>
-        )}
+        <FeaturedPost post={featured} />
+        {morePosts.length > 0 && <PostList posts={morePosts} />}
       </section>
     )
   }
 
-  <section class="section shell" aria-labelledby="focus">
-    <div class="section-head">
-      <h2 id="focus" class="section-title">What I work on</h2>
-      <a class="section-link" href="/about/">More about me →</a>
-    </div>
-    <div class="focus-grid">
-      {
-        focusAreas.map((area) => (
-          <article class="focus-card">
-            <h3>{area.title}</h3>
-            <p>{area.body}</p>
-          </article>
-        ))
-      }
-    </div>
+  <section class="section shell" aria-labelledby="experience">
+    <h2 id="experience" class="section-title">Experience</h2>
+    <ul class="industries display">
+      {industries.map((industry) => <li>{industry}</li>)}
+    </ul>
+    <p class="statement">
+      More than ten years in product companies and consulting, as an engineer, frontend lead and tech
+      lead.
+    </p>
+    <a class="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Full history on LinkedIn</a>
   </section>
 
-  <section class="section shell contact-band" id="contact" aria-labelledby="contact-title">
-    <div>
-      <h2 id="contact-title" class="contact-title">Let's talk.</h2>
-      <p>
-        About AI workflows, frontend platforms, something you read here, or a problem you're working
-        on. Email is the fastest way to reach me.
-      </p>
-    </div>
-    <div class="actions">
-      <a class="button button--primary" href={`mailto:${profile.email}`}>Email me</a>
-      <a class="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a class="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-  </section>
+  <ContactSection />
 </BaseLayout>
