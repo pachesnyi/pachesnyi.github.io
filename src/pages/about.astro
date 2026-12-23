@@ -1,65 +1,46 @@
 ---
+import ContactSection from "../components/ContactSection.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { profile } from "../consts";
+import { industries, profile } from "../consts";
 
-const background = [
-  { label: "Domains", value: "Telecom, advertising, field operations, EV platforms, booking, e-commerce" },
-  { label: "Education", value: "Master's in Software Engineering, Admiral Makarov National University of Shipbuilding" },
+const facts = [
+  { label: "Roles", value: "Software engineer, frontend lead and tech lead, in product companies and consulting" },
+  { label: "Industries", value: industries.join(", ") },
+  { label: "Education", value: "Master’s in Software Engineering, Admiral Makarov National University of Shipbuilding" },
   { label: "Based in", value: profile.location },
 ];
 ---
 
-<BaseLayout title="About" description="About Ivan Pachesnyi: senior software engineer and tech lead in Amsterdam, working on frontend platforms and AI-assisted engineering workflows.">
+<BaseLayout
+  title="About"
+  description="About Ivan Pachesnyi: senior software engineer and tech lead in Amsterdam, solving business problems with software and AI workflows."
+  animated
+>
   <div class="page shell">
     <header class="page-header">
-      <p class="eyebrow">About</p>
       <h1>Engineer, tech lead, and occasional essayist.</h1>
       <p class="page-lead">
-        I'm {profile.name}, a senior software engineer and tech lead with 10+ years of experience
-        building frontend platforms, scalable product systems, and, lately, AI workflows that change
-        how engineering teams plan, review, and ship. I live and work in Amsterdam.
+        I’m {profile.name}. For more than ten years I’ve built frontend platforms and product systems,
+        and lately AI workflows that change how engineering teams plan, review and ship. I care as
+        much about what we’re building and why as how we build it.
       </p>
     </header>
 
-    <section class="section" aria-labelledby="experience">
-      <div class="section-head">
-        <h2 id="experience" class="section-title">Experience</h2>
-      </div>
-      <div class="experience-note">
-        <p>
-          10+ years across product companies and consulting, as an individual contributor, frontend
-          lead and tech lead. The full history is on LinkedIn.
-        </p>
-        <a class="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">View on LinkedIn →</a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="background">
-      <div class="section-head">
-        <h2 id="background" class="section-title">Background</h2>
-      </div>
+    <section aria-labelledby="experience">
+      <h2 id="experience" class="section-title">Experience</h2>
       <dl class="facts">
         {
-          background.map((item) => (
-            <div class="fact">
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
+          facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
           ))
         }
       </dl>
-    </section>
-
-    <section class="section contact-band" id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title" class="contact-title">Get in touch.</h2>
-        <p>Email is the fastest way to reach me. I'm also on LinkedIn and GitHub.</p>
-      </div>
-      <div class="actions">
-        <a class="button button--primary" href={`mailto:${profile.email}`}>Email me</a>
-        <a class="button" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="button" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
+      <a class="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Full history on LinkedIn</a>
     </section>
   </div>
+
+  <ContactSection />
 </BaseLayout>

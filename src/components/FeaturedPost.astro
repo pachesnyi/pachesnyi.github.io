@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import { profile } from "../consts";
+import { sampleBrightness } from "../utils/brightness";
+import { formatDate, readingTime, type Post } from "../utils/posts";
+
+interface Props {
+  post: Post;
+  headingLevel?: "h2" | "h3";
+}
+
+const { post, headingLevel: Heading = "h3" } = Astro.props;
+const { title, description, pubDate, authors, cover, coverAlt } = post.data;
+const coAuthors = authors.filter((author) => author !== profile.name);
+const brightness = cover && (await sampleBrightness(cover));
+---
+
+<article class:list={["featured", { "featured--no-cover": !cover }]}>
+  {
+    cover && (
+      <figure class="featured-art">
+        <canvas
+          data-brightness={brightness}
+          style={`--ratio: ${cover.width / cover.height}; view-transition-name: cover-${post.id}`}
+          aria-hidden="true"
+        />
+        <noscript>
+          <Image src={cover} alt="" widths={[480, 960]} sizes="(max-width: 760px) 100vw, 740px" />
+        </noscript>
+        {coverAlt && <figcaption>After {coverAlt}</figcaption>}
+      </figure>
+    )
+  }
+  <div class="featured-text">
+    <Heading class="featured-title">
+      <a class="stretched" href={`/blog/${post.id}/`}>{title}</a>
+    </Heading>
+    <p>{description}</p>
+    <p class="meta">
+      {coAuthors.length > 0 && `With ${coAuthors.join(" & ")}. `}
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate, "long")}</time>, {readingTime(post)} min read
+    </p>
+    <p class="link" aria-hidden="true">Read the article</p>
+  </div>
+</article>

@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#a64a22"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" font-weight="600" fill="#fffaf4">IP</text>
+  <rect width="64" height="64" rx="14" fill="#14286b"/>
+  <g fill="none" stroke="#f1f5fb" stroke-width="6.5">
+    <path d="M12 18h14M12 46h14M19 18v28"/>
+    <path d="M36.500 49.200V18H44a8.500 8.500 0 0 1 0 17h-7.500"/>
+  </g>
 </svg>

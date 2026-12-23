@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import { Image, getImage } from "astro:assets";
-import PostCard from "../../components/PostCard.astro";
+import PostList from "../../components/PostList.astro";
 import TagList from "../../components/TagList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { profile } from "../../consts";
@@ -44,10 +44,9 @@ const morePosts = (await getPublishedPosts()).filter((other) => other.id !== pos
 >
   <article class="article">
     <header class="article-header shell shell--narrow">
-      <TagList tags={tags} />
       <h1>{title}</h1>
       {description && <p class="article-lead">{description}</p>}
-      <p class="article-meta meta">
+      <p class="article-meta">
         {authors.length > 0 && <span class="article-byline">By {authors.join(" & ")}</span>}
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, "long")}</time>
         <span>{readingTime(post)} min read</span>
@@ -72,6 +71,7 @@ const morePosts = (await getPublishedPosts()).filter((other) => other.id !== pos
             sizes="(max-width: 960px) 100vw, 960px"
             loading="eager"
             fetchpriority="high"
+            style={`view-transition-name: cover-${post.id}`}
           />
           {coverAlt && <figcaption>{coverAlt}</figcaption>}
         </figure>
@@ -82,7 +82,7 @@ const morePosts = (await getPublishedPosts()).filter((other) => other.id !== pos
       {
         toc.length >= 3 && (
           <nav class="toc" aria-labelledby="toc-title">
-            <p id="toc-title" class="toc-title meta">In this essay</p>
+            <p id="toc-title" class="toc-title">In this article</p>
             <ol>
               {toc.map((heading) => (
                 <li>
@@ -99,6 +99,7 @@ const morePosts = (await getPublishedPosts()).filter((other) => other.id !== pos
       </div>
 
       <footer class="article-footer">
+        <TagList tags={tags} />
         {
           coAuthors.length > 0 && source && (
             <p>
@@ -109,14 +110,14 @@ const morePosts = (await getPublishedPosts()).filter((other) => other.id !== pos
           )
         }
         <div class="author-card">
-          <span class="brand-mark brand-mark--large" aria-hidden="true">IP</span>
-          <div>
-            <p class="author-name">{profile.name}</p>
-            <p>
-              Senior software engineer and tech lead in Amsterdam, building frontend platforms and
-              AI-assisted engineering workflows. <a href="/about/">More about me</a> ·{" "}
-              <a href="/rss.xml">RSS</a>
-            </p>
+          <p class="author-name">{profile.name}</p>
+          <p>
+            Senior software engineer and tech lead in Amsterdam, helping companies solve business
+            problems with software and workflows that run on their own.
+          </p>
+          <div class="links">
+            <a class="link" href="/about/">More about me</a>
+            <a class="link" href="/rss.xml">Subscribe via RSS</a>
           </div>
         </div>
       </footer>
@@ -125,14 +126,12 @@ const morePosts = (await getPublishedPosts()).filter((other) => other.id !== pos
 
   {
     morePosts.length > 0 && (
-      <section class="section shell" aria-labelledby="more-writing">
+      <section class="section shell" aria-labelledby="more-articles">
         <div class="section-head">
-          <h2 id="more-writing" class="section-title">More writing</h2>
-          <a class="section-link" href="/blog/">All writing →</a>
+          <h2 id="more-articles" class="section-title">More articles</h2>
+          <a class="link" href="/blog/">All articles</a>
         </div>
-        <div class="post-list">
-          {morePosts.map((other) => <PostCard post={other} />)}
-        </div>
+        <PostList posts={morePosts} />
       </section>
     )
   }

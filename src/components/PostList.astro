@@ -1,0 +1,28 @@
+---
+import { formatDate, readingTime, type Post } from "../utils/posts";
+
+interface Props {
+  posts: Post[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { posts, headingLevel: Heading = "h3" } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li class="post-row">
+        <div>
+          <Heading class="post-row-title">
+            <a class="stretched" href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </Heading>
+          <p>{post.data.description}</p>
+        </div>
+        <p class="meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>, {readingTime(post)} min read
+        </p>
+      </li>
+    ))
+  }
+</ul>
