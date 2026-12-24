@@ -1,0 +1,49 @@
+---
+import { ornaments, type OrnamentName } from "./ornaments";
+
+interface Props {
+  name: OrnamentName;
+  /** Ties a thread bow on: shown on the tree until the tool is opened. */
+  tied?: boolean;
+  /** Where the thread ends, in ornament units above the box. */
+  threadLength?: number;
+}
+
+const { name, tied = false, threadLength = 14 } = Astro.props;
+const { hang, silhouette, parts } = ornaments[name];
+const [hx, hy] = hang;
+---
+
+<svg class="ornament-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path d={`M${hx} ${hy}L${hx} ${-threadLength}`} stroke="var(--thread)" stroke-width="1" fill="none"></path>
+  {silhouette && <path class="ornament-edge" d={silhouette} fill="var(--edge)" stroke="var(--edge)" stroke-width="3.2" stroke-linejoin="round" />}
+  {
+    parts.map((part) =>
+      part.stroke ? (
+        <path
+          d={part.d}
+          fill="none"
+          stroke={`var(--${part.stroke})`}
+          stroke-width={part.width ?? 1.5}
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      ) : (
+        <path d={part.d} fill={`var(--${part.fill})`} />
+      ),
+    )
+  }
+  {
+    tied && (
+      <path
+        class="bow"
+        transform={`translate(${hx} ${hy - 11}) scale(0.86)`}
+        d="M0 0C-5 -9 -17 -9 -15 -2C-14 3 -5 3 0 0C5 -9 17 -9 15 -2C14 3 5 3 0 0M0 0C-2 6 -6 9 -9 14M0 0C2 6 6 9 9 14"
+        fill="none"
+        stroke="var(--brass)"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    )
+  }
+</svg>

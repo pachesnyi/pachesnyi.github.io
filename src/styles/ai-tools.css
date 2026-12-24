@@ -1,0 +1,627 @@
+/*
+ * /ai-tools/: a deep green tree with red, gold and cream ornaments, in a bright red room.
+ * The scene looks the same in both themes. The site's theme toggle changes what lies
+ * below the hill (and the cards): warm cream, or dark green.
+ */
+
+:root:has(.tools) {
+  --ground: #b0232d;
+
+  --garnet: #d3343c;
+  --brass: #dba94e;
+  --sand: #f3d899;
+  --ivory: #fff6e4;
+  --mist: #ead9b8;
+  --spruce: #14492f;
+  --wine: #8c1822;
+  --ink: #14211d;
+
+  --tree-a: #17523a;
+  --tree-b: #11432e;
+  --tree-line: #3f7d5e;
+  --trunk: #4a1a18;
+  --edge: var(--ivory);
+  --thread: var(--sand);
+  --star: #f3cf80;
+
+  --serif: "Marcellus", "Optima", serif;
+  --sans: "Ysabeau Variable", "Gill Sans", "Optima", sans-serif;
+  --display: var(--serif);
+}
+
+:root[data-theme="light"]:has(.tools) {
+  --bg: var(--ground);
+  --sheet: #f8f0e0;
+  --title: #a51d28;
+  --label: #a51d28;
+  --cta: #a51d28;
+  --cta-text: #fff6e4;
+
+  --text: #1b2c24;
+  --muted: #47564d;
+  --subtle: #47564d;
+  --line: #ddcfb2;
+  --accent: #a51d28;
+}
+
+:root[data-theme="dark"]:has(.tools) {
+  --bg: var(--ground);
+  --sheet: #13261e;
+  --title: #fff3dc;
+  --label: #f3d899;
+  --cta: #f3d899;
+  --cta-text: #14211d;
+
+  --text: #fbf1de;
+  --muted: #d5cdb9;
+  --subtle: #d5cdb9;
+  --line: #2f4a3d;
+  --accent: #f3d899;
+}
+
+/* The site's headings are tuned for its own display font; these use another one. */
+.tools :is(h1, h2, h3) {
+  font-size-adjust: none;
+}
+
+/* The footer continues the list section, so the page reads as one piece. */
+:root:has(.tools) .site-footer {
+  width: 100%;
+  border: 0;
+  padding: 0 max(20px, calc((100% - 1240px) / 2)) 44px;
+  background: var(--sheet);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+}
+
+:root:has(.tools) .site-footer .links {
+  align-items: center;
+  gap: 8px 22px;
+}
+
+:root:has(.tools) .site-footer a {
+  padding: 6px 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+:root:has(.tools) .site-footer .icon-button {
+  color: inherit;
+}
+
+.tools,
+.tools button {
+  font-family: var(--sans);
+}
+
+/* Scene */
+
+.scene {
+  /* Text on red, whichever theme is on. */
+  --title: #fff3dc;
+  --text: #fff6e4;
+  --muted: #ffe6cf;
+  --accent: var(--sand);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--text);
+}
+
+.scene__copy {
+  width: calc(100% - 40px);
+  margin: 0 auto;
+  padding-top: 32px;
+}
+
+.scene__title {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: clamp(2.9rem, 14.6vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.scene__intro {
+  max-width: 44ch;
+  margin: 20px 0 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.scene__progress {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-variant-numeric: lining-nums;
+}
+
+.scene__progress-done,
+.is-complete .scene__progress-count {
+  display: none;
+}
+
+.is-complete .scene__progress-done {
+  display: inline;
+}
+
+.scene__snow {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(28px, 5vw, 72px);
+  fill: var(--sheet);
+}
+
+/* Tree */
+
+.tree {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 12px auto clamp(24px, 4vw, 52px);
+}
+
+.tree__art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tree__topper {
+  position: absolute;
+  width: 15%;
+  overflow: visible;
+  fill: var(--ground);
+  stroke: var(--star);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform: translate(-50%, -50%);
+  transition: fill 0.6s ease;
+}
+
+.is-complete .tree__topper {
+  fill: var(--star);
+}
+
+/* Ornaments */
+
+.ornament-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ornament {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ornament:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--sand);
+  outline-offset: 5px;
+}
+
+.ornament__swing {
+  display: block;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% -14%;
+  animation: hang 1.6s cubic-bezier(0.35, 0.1, 0.25, 1) calc(var(--i) * 45ms) backwards;
+}
+
+/* The tree is dressed once on load: each ornament sways to rest. */
+@keyframes hang {
+  0% {
+    transform: rotate(calc(var(--tilt) + 11deg));
+  }
+  45% {
+    transform: rotate(calc(var(--tilt) - 5deg));
+  }
+  75% {
+    transform: rotate(calc(var(--tilt) + 2deg));
+  }
+}
+
+@media (hover: hover) {
+  .ornament:hover {
+    z-index: 1;
+  }
+
+  .ornament:hover .ornament__swing {
+    animation: sway 1.4s ease-in-out;
+  }
+}
+
+@keyframes sway {
+  25% {
+    transform: rotate(calc(var(--tilt) + 6deg));
+  }
+  60% {
+    transform: rotate(calc(var(--tilt) - 4deg));
+  }
+  85% {
+    transform: rotate(calc(var(--tilt) + 1deg));
+  }
+}
+
+/* The thread bow is untied once a tool has been opened. */
+.ornament.is-open .bow {
+  display: none;
+}
+
+/* List */
+
+.tool-list-section {
+  padding: 56px max(20px, calc((100% - 1240px) / 2)) 80px;
+  background: var(--sheet);
+}
+
+.tool-list-title {
+  margin: 0 0 40px;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 40px 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-list__item {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tool-list__art {
+  display: block;
+  height: 104px;
+  padding: 24px 14px 0;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.tool-list__art .ornament-art {
+  height: auto;
+}
+
+.tool-list__name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.tool-list__name a {
+  text-decoration: none;
+}
+
+.tool-list__what {
+  margin: 6px 0 6px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.tool-list__site {
+  color: var(--label);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* Card */
+
+html:has(.tool-dialog[open]) {
+  overflow: hidden;
+}
+
+.tool-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--sheet);
+  color: var(--text);
+
+  --thread: var(--ivory);
+}
+
+.tool-dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.tool-dialog__viewport {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.tool-card__art {
+  display: grid;
+  height: 40dvh;
+  min-height: 220px;
+  place-items: center;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.tool-card__ornament {
+  width: min(48%, 24dvh);
+  aspect-ratio: 1;
+}
+
+/* The pale edge stays fine at this size. */
+.tool-card .ornament-edge {
+  stroke-width: 1.8;
+}
+
+.tool-card__text {
+  padding: 28px 20px 36px;
+}
+
+.tool-card__name {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: clamp(2.9rem, 13vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.tool-card__name:focus {
+  outline: none;
+}
+
+.tool-card__what {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.tool-card__note {
+  max-width: 40ch;
+  margin: 24px 0 0;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.tool-card__cta {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 11px 22px 13px;
+  background: var(--cta);
+  color: var(--cta-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.tool-card__cta:hover {
+  background: color-mix(in srgb, var(--cta) 84%, var(--text));
+  color: var(--cta-text);
+}
+
+.tool-card__draft {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.tool-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tool-dialog__close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tool-dialog__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tool-dialog__nav button {
+  min-height: 56px;
+  border: 0;
+  background: none;
+  font-size: 1.1875rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.tool-dialog__nav button:hover {
+  color: var(--label);
+}
+
+.tool-dialog :is(button, a):focus-visible {
+  outline: 2px solid var(--label);
+  outline-offset: -4px;
+}
+
+.tool-dialog .tool-card__cta:focus-visible {
+  outline-offset: 3px;
+}
+
+.enter-next {
+  --from: 28px;
+}
+
+.enter-prev {
+  --from: -28px;
+}
+
+:is(.enter-next, .enter-prev) :is(.tool-card__ornament, .tool-card__text) {
+  animation: card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+/* The ornament's trip between tree and card. */
+::view-transition-group(tool-ornament) {
+  z-index: 1;
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.15, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+}
+
+/* Tablets: tuck the tree up beside the intro. */
+
+@media (min-width: 680px) and (max-width: 899px) {
+  .tree {
+    margin-top: -110px;
+    margin-right: 20px;
+  }
+}
+
+/* Wide screens */
+
+@media (min-width: 760px) {
+  .tool-dialog[open] {
+    display: block;
+  }
+
+  .tool-dialog__viewport {
+    height: 100%;
+  }
+
+  .tool-card:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100%;
+  }
+
+  .tool-card__art {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+
+  .tool-card__ornament {
+    width: min(52%, 46dvh);
+  }
+
+  .tool-card__text {
+    align-self: center;
+    padding: 72px clamp(32px, 6vw, 96px) 104px;
+  }
+
+  .tool-card__name {
+    font-size: clamp(3.6rem, 6.4vw, 6rem);
+  }
+
+  .tool-dialog__close {
+    top: 20px;
+    right: 20px;
+  }
+
+  .tool-dialog__nav {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    background: var(--sheet);
+  }
+}
+
+@media (min-width: 900px) {
+  .scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 0 max(20px, calc((100% - 1240px) / 2));
+  }
+
+  .scene__copy {
+    align-self: center;
+    width: auto;
+    margin: 0;
+    padding: 0 0 72px;
+  }
+
+  .scene__title {
+    font-size: clamp(4.6rem, min(7.7vw, 14.5svh), 7.2rem);
+  }
+
+  .scene__intro {
+    margin-top: 28px;
+    font-size: 1.4rem;
+  }
+
+  .scene__progress {
+    margin-top: 16px;
+    font-size: 1.25rem;
+  }
+
+  .tree {
+    width: min(100%, calc((100svh - 84px) * 0.77), 720px);
+    min-width: 440px;
+    margin: 20px 0 clamp(24px, 4vw, 52px) auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament__swing,
+  .ornament:hover .ornament__swing,
+  .tool-card__ornament,
+  .tool-card__text {
+    animation: none !important;
+  }
+}
