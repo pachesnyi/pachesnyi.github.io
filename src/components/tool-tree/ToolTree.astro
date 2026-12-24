@@ -1,0 +1,60 @@
+---
+import type { AiTool } from "../../data/ai-tools";
+import Ornament from "./Ornament.astro";
+import { STAR, TOPPER, TRUNK, VIEW_H, VIEW_W, placeOrnaments, treeRows } from "./layout";
+
+interface Props {
+  tools: AiTool[];
+}
+
+const { tools } = Astro.props;
+const rows = treeRows();
+const spots = placeOrnaments(tools.length);
+const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`;
+---
+
+<div class="tree" data-tool-tree style={`aspect-ratio: ${VIEW_W} / ${VIEW_H}`}>
+  <svg class="tree__art" viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true" focusable="false">
+    <path d={TRUNK} fill="var(--trunk)"></path>
+    {
+      rows.map((row, i) => (
+        <g fill={i % 2 ? "var(--tree-b)" : "var(--tree-a)"}>
+          <path d={row.core} />
+          {row.boughs.map((bough) => (
+            <>
+              <path d={bough.shape} stroke="var(--tree-line)" stroke-width="1.2" stroke-linejoin="round" />
+              <path d={bough.veins} fill="none" stroke="var(--tree-line)" stroke-width="1.2" stroke-linecap="round" />
+            </>
+          ))}
+        </g>
+      ))
+    }
+  </svg>
+
+  <svg
+    class="tree__topper"
+    viewBox="0 0 100 100"
+    aria-hidden="true"
+    focusable="false"
+    style={`left: ${pct(TOPPER.x, VIEW_W)}; top: ${pct(TOPPER.y, VIEW_H)}`}
+  >
+    <path d={STAR}></path>
+  </svg>
+
+  {
+    tools.map((tool, i) => (
+      <button
+        class="ornament"
+        type="button"
+        data-tool-id={tool.id}
+        aria-haspopup="dialog"
+        aria-label={`Open ${tool.name}`}
+        style={`--x: ${pct(spots[i].x, VIEW_W)}; --y: ${pct(spots[i].y, VIEW_H)}; --size: ${pct(spots[i].size, VIEW_W)}; --tilt: ${spots[i].tilt}deg; --i: ${i}`}
+      >
+        <span class="ornament__swing">
+          <Ornament name={tool.ornament} tied />
+        </span>
+      </button>
+    ))
+  }
+</div>

@@ -1,0 +1,87 @@
+---
+import "@fontsource-variable/ysabeau/wght.css";
+import "@fontsource/marcellus/latin-400.css";
+import "../styles/ai-tools.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ToolDialog from "../components/tool-tree/ToolDialog.astro";
+import ToolTree from "../components/tool-tree/ToolTree.astro";
+import Ornament from "../components/tool-tree/Ornament.astro";
+import { ornaments } from "../components/tool-tree/ornaments";
+import { tools as allTools, toolsPage } from "../data/ai-tools";
+
+// Drafts are visible in dev so you can preview them, and left out of production builds.
+const tools = import.meta.env.PROD ? allTools.filter((tool) => !tool.draft) : allTools;
+const total = tools.length;
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+---
+
+<BaseLayout title={toolsPage.title} description={toolsPage.description} header={false} themeColor="#b0232d">
+  <div class="tools">
+    <section class="scene" data-tool-scene aria-labelledby="tools-title">
+      <div class="scene__copy">
+        <h1 id="tools-title" class="scene__title">{toolsPage.title}</h1>
+        {
+          total > 0 ? (
+            <>
+              <p class="scene__intro">
+                I’m <a href="/">Ivan</a>. Everyone already knows ChatGPT and Claude, so I wanted to share some less
+                obvious tools that developers might find useful. Some changed how I work, and others are worth checking
+                out. Pick an ornament to start.
+              </p>
+              <p class="scene__progress" aria-live="polite">
+                <span class="scene__progress-count">
+                  <span data-progress-count>0</span> of {total} opened
+                </span>
+                <span class="scene__progress-done">All {total} opened. Happy holidays!</span>
+              </p>
+            </>
+          ) : (
+            <p class="scene__intro">I’m still decorating. Check back soon.</p>
+          )
+        }
+      </div>
+      <ToolTree tools={tools} />
+      <svg class="scene__snow" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 44C260 8 520 4 800 26C1060 46 1260 52 1440 30L1440 81L0 81Z"></path>
+      </svg>
+    </section>
+
+    {
+      total > 0 && (
+        <section class="tool-list-section" aria-labelledby="all-tools">
+          <h2 id="all-tools" class="tool-list-title">
+            Everything on the tree
+          </h2>
+          <ul class="tool-list">
+            {tools.map((tool) => (
+              <li class="tool-list__item">
+                <span class="tool-list__art" style={`--panel: var(--${ornaments[tool.ornament].panel})`}>
+                  <Ornament name={tool.ornament} />
+                </span>
+                <div>
+                  <h3 class="tool-list__name">
+                    <a href={`#${tool.id}`} data-open-tool={tool.id}>
+                      {tool.name}
+                    </a>
+                  </h3>
+                  <p class="tool-list__what">{tool.what}</p>
+                  <a class="tool-list__site" href={tool.url} target="_blank" rel="noopener noreferrer">
+                    {host(tool.url)}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {total > 0 && <ToolDialog tools={tools} />}
+  </div>
+</BaseLayout>
+
+<script>
+  import { initToolTree } from "../components/tool-tree/controller";
+
+  initToolTree();
+</script>

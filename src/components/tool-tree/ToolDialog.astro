@@ -1,0 +1,61 @@
+---
+import type { AiTool } from "../../data/ai-tools";
+import Ornament from "./Ornament.astro";
+import { ornaments } from "./ornaments";
+
+interface Props {
+  tools: AiTool[];
+}
+
+const { tools } = Astro.props;
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+---
+
+<dialog class="tool-dialog" data-tool-dialog>
+  <div class="tool-dialog__viewport" data-dialog-viewport>
+    {
+      tools.map((tool) => (
+        <article class="tool-card" data-tool-card={tool.id} hidden>
+          <div class="tool-card__art" style={`--panel: var(--${ornaments[tool.ornament].panel})`}>
+            <div class="tool-card__ornament" data-card-art>
+              <Ornament name={tool.ornament} threadLength={300} />
+            </div>
+          </div>
+
+          <div class="tool-card__text">
+            <h2 class="tool-card__name" id={`tool-title-${tool.id}`} tabindex="-1">
+              {tool.name}
+            </h2>
+            <p class="tool-card__what">{tool.what}</p>
+
+            <p class="tool-card__note">{tool.note}</p>
+
+            <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer">
+              Visit {host(tool.url)}
+            </a>
+            {tool.draft && <p class="tool-card__draft">Draft, only visible in dev</p>}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <button class="tool-dialog__close" type="button" data-dialog-close aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  {
+    tools.length > 1 && (
+      <div class="tool-dialog__nav">
+        <button type="button" data-dialog-prev>
+          Previous
+        </button>
+        <button type="button" data-dialog-next>
+          Next
+        </button>
+      </div>
+    )
+  }
+</dialog>
