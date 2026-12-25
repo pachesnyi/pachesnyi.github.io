@@ -34,10 +34,10 @@ export interface AiTool {
 }
 
 export const toolsPage = {
-  // \u00a0 is a non-breaking space: it keeps "that changed" on one line in the headline.
-  title: "AI tools that\u00a0changed how I\u00a0work",
+  // \u00a0 is a non-breaking space: it keeps "I want" together in the headline.
+  title: "AI tools I\u00a0want to\u00a0share",
   description:
-    "Less obvious AI tools that developers might find useful, hung on a Christmas tree. Some changed how I work, and others are worth checking out.",
+    "The AI tools I use, hung on a Christmas tree. Pick an ornament to see what I like about each one.",
 };
 
 export const tools: AiTool[] = [
