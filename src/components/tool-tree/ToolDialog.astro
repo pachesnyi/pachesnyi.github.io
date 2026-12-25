@@ -1,4 +1,5 @@
 ---
+import { profile } from "../../consts";
 import type { AiTool } from "../../data/ai-tools";
 import Ornament from "./Ornament.astro";
 import { ornaments } from "./ornaments";
@@ -35,6 +36,20 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
               <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer">
                 Visit {host(tool.url)}
               </a>
+            )}
+            {tool.offer && (
+              <div class="tool-card__offer">
+                <h3 class="tool-card__offer-title">{tool.offer.title}</h3>
+                <p class="tool-card__offer-text">{tool.offer.text}</p>
+                <div class="tool-card__offer-actions">
+                  <a class="tool-card__cta" href={`mailto:${profile.email}?subject=${encodeURIComponent(tool.offer.subject)}`}>
+                    {tool.offer.cta}
+                  </a>
+                  <a class="tool-card__alt" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                    or message me on LinkedIn
+                  </a>
+                </div>
+              </div>
             )}
             {tool.draft && <p class="tool-card__draft">Draft, only visible in dev</p>}
           </div>

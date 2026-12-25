@@ -521,6 +521,45 @@ html:has(.tool-dialog[open]) {
   color: var(--cta-text);
 }
 
+.tool-card__offer {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.tool-card__offer-title {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.tool-card__offer-text {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.tool-card__offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 20px;
+}
+
+.tool-card__offer .tool-card__cta {
+  margin-top: 0;
+}
+
+.tool-card__alt {
+  color: var(--text);
+  font-size: 1.125rem;
+  text-underline-offset: 4px;
+}
+
 .tool-card__draft {
   margin: 14px 0 0;
   color: var(--muted);

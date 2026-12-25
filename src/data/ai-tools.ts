@@ -26,6 +26,8 @@ export interface AiTool {
   what: string;
   /** Your take, in your own words: how you use it, or why it is worth a look. */
   note: string;
+  /** An extra invitation under the note, with buttons to email or message you. */
+  offer?: { title: string; text: string; cta: string; subject: string };
   draft?: boolean;
 }
 
@@ -142,4 +144,10 @@ export const gift: AiTool = {
   ornament: "present",
   what: "An idea rather than a product: workflows, skills, and agents tailored to how you work.",
   note: "There are plenty of great tools out there, but no single setup works for every use case. Start with something you do repeatedly and build a workflow around it.",
+  offer: {
+    title: "Want to try Goldfish or Plink?",
+    text: "Reach out and I’ll send you a referral.",
+    cta: "Ask me for a referral",
+    subject: "Referral for Goldfish or Plink",
+  },
 };
