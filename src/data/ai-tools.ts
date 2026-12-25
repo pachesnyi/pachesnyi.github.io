@@ -58,7 +58,7 @@ export const tools: AiTool[] = [
     name: "Plink",
     url: "https://plink.ihorkatkov.com/",
     ornament: "orb",
-    what: "An ambient voice assistant for Mac that also works with smart glasses. Currently in invite-only beta.",
+    what: "An ambient voice assistant for Mac that also works with smart glasses.",
     note: "It listens in the background and lets you hand a task off to your personal agent in one click. I think that could change how you handle follow-ups from meetings and things that come up in daily life.",
   },
   {

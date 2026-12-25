@@ -17,6 +17,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
       tools.map((tool) => (
         <article class:list={["tool-card", { "tool-card--standing": !ornaments[tool.ornament].hang }]} data-tool-card={tool.id} hidden>
           <div class="tool-card__art" style={`--panel: var(--${ornaments[tool.ornament].panel})`}>
+            <canvas class="snowfall" data-snowfall aria-hidden="true"></canvas>
             <div class="tool-card__ornament" data-card-art>
               <Ornament name={tool.ornament} threadLength={300} />
             </div>

@@ -18,7 +18,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 <BaseLayout title={toolsPage.title} description={toolsPage.description} header={false} themeColor="#b0232d">
   <div class="tools">
     <section class="scene" data-tool-scene aria-labelledby="tools-title">
-      <canvas class="scene__snowfall" data-snowfall aria-hidden="true"></canvas>
+      <canvas class="snowfall" data-snowfall data-behind-dialog aria-hidden="true"></canvas>
       <div class="scene__copy">
         <h1 id="tools-title" class="scene__title">{toolsPage.title}</h1>
         {

@@ -96,10 +96,16 @@ const FLAKE = Array.from({ length: 6 }, (_, i) => {
   return `M50 55L${point(40, 0)}M${point(33, 0.36)}L${point(23, 0)}L${point(33, -0.36)}M${point(20, 0.42)}L${point(12, 0)}L${point(20, -0.42)}`;
 }).join("");
 
-const PRESENT_BOX = "M14 46L86 46L86 95C86 96 85 97 84 97L16 97C15 97 14 96 14 95Z";
-const PRESENT_LID = "M10 32L90 32C91 32 92 33 92 34L92 48L8 48L8 34C8 33 9 32 10 32Z";
-const PRESENT_BOW =
-  "M50 32C40 12 18 5 15 17C12 29 34 34 50 32Z M50 32C60 12 82 5 85 17C88 29 66 34 50 32Z";
+const PRESENT_BOX = "M9 47L91 47L91 97C91 98 90 99 89 99L11 99C10 99 9 98 9 97Z";
+const PRESENT_LID = "M6 34L94 34C95 34 96 35 96 36L96 49L4 49L4 36C4 35 5 34 6 34Z";
+const PRESENT_PAPER = "M17.0 55.8L17.7 58.3L20.2 59.0L17.7 59.7L17.0 62.2L16.3 59.7L13.8 59.0L16.3 58.3ZM31.0 64.8L31.7 67.3L34.2 68.0L31.7 68.7L31.0 71.2L30.3 68.7L27.8 68.0L30.3 67.3ZM17.0 75.8L17.7 78.3L20.2 79.0L17.7 79.7L17.0 82.2L16.3 79.7L13.8 79.0L16.3 78.3ZM31.0 86.8L31.7 89.3L34.2 90.0L31.7 90.7L31.0 93.2L30.3 90.7L27.8 90.0L30.3 89.3ZM69.0 55.8L69.7 58.3L72.2 59.0L69.7 59.7L69.0 62.2L68.3 59.7L65.8 59.0L68.3 58.3ZM83.0 64.8L83.7 67.3L86.2 68.0L83.7 68.7L83.0 71.2L82.3 68.7L79.8 68.0L82.3 67.3ZM69.0 77.8L69.7 80.3L72.2 81.0L69.7 81.7L69.0 84.2L68.3 81.7L65.8 81.0L68.3 80.3ZM83.0 87.8L83.7 90.3L86.2 91.0L83.7 91.7L83.0 94.2L82.3 91.7L79.8 91.0L82.3 90.3Z";
+/** Two big loops, two small ones above them, and the tails. */
+const PRESENT_LOOPS =
+  "M50 33C38 12 12 4 9 18C6 31 32 36 50 33Z M50 33C62 12 88 4 91 18C94 31 68 36 50 33Z";
+const PRESENT_TOP_LOOPS =
+  "M50 32C36 22 31 3 41 2C50 1 52 18 50 32Z M50 32C64 22 69 3 59 2C50 1 48 18 50 32Z";
+const PRESENT_TAILS =
+  "M49 32C42 40 34 46 23 52L31 53L33 61C42 54 50 45 53 34Z M51 32C58 40 66 46 77 52L69 53L67 61C58 54 50 45 47 34Z";
 
 const art = {
   orca: {
@@ -231,15 +237,23 @@ const art = {
   },
   present: {
     panel: "wine",
-    silhouette: `${PRESENT_BOX}${PRESENT_LID}${PRESENT_BOW}`,
+    silhouette: `${PRESENT_BOX}${PRESENT_LID}${PRESENT_LOOPS}${PRESENT_TOP_LOOPS}`,
     parts: [
       { d: PRESENT_BOX, fill: "spruce" },
-      { d: "M14 48L86 48L86 53L14 53Z", fill: "ink" },
+      { d: PRESENT_PAPER, fill: "sand" },
+      { d: "M43 49L57 49L57 99L43 99Z", fill: "garnet" },
+      { d: "M44.5 49L44.5 99M55.5 49L55.5 99", stroke: "brass", width: 1.4 },
+      { d: "M9 49L91 49L91 52.5L9 52.5Z", fill: "ink" },
       { d: PRESENT_LID, fill: "spruce" },
-      { d: "M43 32L57 32L57 97L43 97Z", fill: "brass" },
-      { d: PRESENT_BOW, fill: "brass" },
-      { d: "M45 29C37 18 25 13 21 18M55 29C63 18 75 13 79 18", stroke: "wine", width: 1.6 },
-      { d: dot(50, 31, 5.5), fill: "ivory" },
+      { d: "M4 44L96 44L96 49L4 49Z", fill: "brass" },
+      { d: "M43 34L57 34L57 49L43 49Z", fill: "garnet" },
+      { d: PRESENT_TAILS, fill: "wine" },
+      { d: PRESENT_TOP_LOOPS, fill: "brass" },
+      { d: PRESENT_LOOPS, fill: "garnet" },
+      { d: "M45 30C36 19 20 11 15 18M55 30C64 19 80 11 85 18", stroke: "brass", width: 1.6 },
+      { d: PRESENT_LOOPS, stroke: "ivory", width: 0.9 },
+      { d: PRESENT_TOP_LOOPS, stroke: "ivory", width: 0.9 },
+      { d: dot(50, 32, 6), fill: "brass" },
     ],
   },
   bell: {

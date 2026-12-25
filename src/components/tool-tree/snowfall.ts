@@ -1,6 +1,6 @@
 /**
- * Light snow behind the tree and the text. It only runs while the scene is on
- * screen and no card is open, and never for visitors who prefer reduced motion.
+ * Light snow behind the tree, and behind the ornament on an open card. Each canvas
+ * only runs while it can be seen, and never for visitors who prefer reduced motion.
  */
 
 /** One flake per this many square pixels, within the limits below. */
@@ -21,16 +21,20 @@ interface Flake {
 }
 
 export function initSnowfall() {
-  const canvas = document.querySelector<HTMLCanvasElement>("[data-snowfall]");
-  const ctx = canvas?.getContext("2d");
-  const dialog = document.querySelector<HTMLDialogElement>("[data-tool-dialog]");
-  if (!canvas || !ctx) return;
+  document.querySelectorAll<HTMLCanvasElement>("[data-snowfall]").forEach(snow);
+}
+
+function snow(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d")!;
+  /** Set for the scene, which an open card covers. */
+  const dialog =
+    "behindDialog" in canvas.dataset ? document.querySelector<HTMLDialogElement>("[data-tool-dialog]") : null;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let width = 0;
   let height = 0;
   let flakes: Flake[] = [];
-  let text = { left: 0, right: 0, top: 0, bottom: 0 };
+  let text: { left: number; right: number; top: number; bottom: number } | null = null;
   let onScreen = false;
   let frame = 0;
   let last = 0;
@@ -48,19 +52,21 @@ export function initSnowfall() {
   };
 
   function resize() {
+    // Hidden cards have no size. Keep their flakes for next time.
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const oldWidth = width || canvas!.clientWidth;
-    const oldHeight = height || canvas!.clientHeight;
-    width = canvas!.clientWidth;
-    height = canvas!.clientHeight;
-    canvas!.width = Math.round(width * ratio);
-    canvas!.height = Math.round(height * ratio);
-    ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx!.fillStyle = "#fff6e4";
+    const oldWidth = width || canvas.clientWidth;
+    const oldHeight = height || canvas.clientHeight;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = "#fff6e4";
 
-    const box = canvas!.getBoundingClientRect();
-    const areas = [...document.querySelectorAll(".scene__intro, .scene__progress")].map((el) => el.getBoundingClientRect());
-    text = {
+    const box = canvas.getBoundingClientRect();
+    const areas = [...(canvas.parentElement?.querySelectorAll(".scene__intro, .scene__progress") ?? [])].map((el) => el.getBoundingClientRect());
+    text = areas.length === 0 ? null : {
       left: Math.min(...areas.map((a) => a.left)) - box.left,
       right: Math.max(...areas.map((a) => a.right)) - box.left,
       top: Math.min(...areas.map((a) => a.top)) - box.top,
@@ -78,6 +84,7 @@ export function initSnowfall() {
 
   /** 0 on the text, rising to 1 at TEXT_FADE pixels away from it. */
   function clearOfText({ x, y }: Flake) {
+    if (!text) return 1;
     const dx = Math.max(text.left - x, 0, x - text.right);
     const dy = Math.max(text.top - y, 0, y - text.bottom);
     return Math.min(1, Math.max(0, Math.hypot(dx, dy) - 6) / TEXT_FADE);
@@ -87,7 +94,7 @@ export function initSnowfall() {
     // After a pause, carry on from where the snow was instead of jumping ahead.
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    ctx!.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
     for (const flake of flakes) {
       flake.y += flake.speed * dt;
       flake.x += (Math.sin(now / 1800 + flake.phase) * 7 + 5) * dt;
@@ -96,10 +103,10 @@ export function initSnowfall() {
         flake.x = Math.random() * width;
       }
       if (flake.x > width + 4) flake.x = -4;
-      ctx!.globalAlpha = flake.alpha * clearOfText(flake);
-      ctx!.beginPath();
-      ctx!.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      ctx!.fill();
+      ctx.globalAlpha = flake.alpha * clearOfText(flake);
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+      ctx.fill();
     }
     frame = requestAnimationFrame(draw);
   }
@@ -113,7 +120,7 @@ export function initSnowfall() {
       cancelAnimationFrame(frame);
       frame = 0;
     }
-    if (reduceMotion.matches) ctx!.clearRect(0, 0, width, height);
+    if (reduceMotion.matches) ctx.clearRect(0, 0, width, height);
   }
 
   new ResizeObserver(resize).observe(canvas);
