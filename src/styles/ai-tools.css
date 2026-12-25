@@ -238,7 +238,7 @@
 .hint {
   position: absolute;
   top: var(--y);
-  left: calc(var(--x) - var(--size) * 0.56);
+  left: calc(var(--x) + var(--size) * 0.56);
   display: none;
   width: max-content;
   color: var(--sand);
@@ -246,12 +246,12 @@
   font-weight: 600;
   line-height: 1.2;
   pointer-events: none;
-  transform: translate(-100%, -100%);
+  transform: translateY(-100%);
 }
 
 .is-untouched .hint {
   display: grid;
-  justify-items: end;
+  justify-items: start;
   animation: hint-nudge 2.4s ease-in-out 3.4s infinite;
 }
 
@@ -294,24 +294,24 @@
   animation-delay: 3s;
 }
 
-/* Phones: little room beside the tree, so the label starts at the edge and the arrow drops from it. */
+/* Phones: little room beside the tree, so the label ends at the edge and the arrow drops from it. */
 @media (max-width: 679px) {
   .hint {
-    right: calc(100% - var(--x) + var(--size) * 0.64);
-    left: 14px;
+    right: 14px;
+    left: calc(var(--x) + var(--size) * 0.6);
     width: auto;
     font-size: 1rem;
     white-space: nowrap;
-    transform: translateY(-100%);
   }
 
   .is-untouched .hint {
-    justify-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: end;
   }
 
   .hint__arrow {
     width: min(100%, 50px);
-    justify-self: end;
+    justify-self: start;
   }
 }
 
@@ -333,7 +333,7 @@
 
 @keyframes hint-nudge {
   50% {
-    translate: -5px -3px;
+    translate: 5px -3px;
   }
 }
 

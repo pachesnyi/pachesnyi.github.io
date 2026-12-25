@@ -12,8 +12,8 @@ interface Props {
 const { tools, gift } = Astro.props;
 const rows = treeRows();
 const spots = placeOrnaments(tools.length);
-/** The "click to open" arrow points at this ornament: the first one with clear space to its left. */
-const hinted = spots[Math.min(1, spots.length - 1)];
+/** The "click to open" arrow points at this ornament: the first one on the right, away from the headline. */
+const hinted = spots[Math.min(2, spots.length - 1)];
 const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`;
 ---
 
@@ -94,8 +94,8 @@ const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`
           <span class="hint__tap">Tap</span> to open
         </span>
         <svg class="hint__arrow" viewBox="0 0 80 60" focusable="false">
-          <path pathLength="1" d="M20 4C12 28 32 47 73 48" />
-          <path pathLength="1" d="M60 38C65 42 69 45 73 48C68 50 63 53 59 57" />
+          <path pathLength="1" d="M60 4C68 28 48 47 7 48" />
+          <path pathLength="1" d="M20 38C15 42 11 45 7 48C12 50 17 53 21 57" />
         </svg>
       </div>
     )
