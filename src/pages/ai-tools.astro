@@ -56,7 +56,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
             {tools.map((tool) => (
               <li class="tool-list__item">
                 <span class="tool-list__art" style={`--panel: var(--${ornaments[tool.ornament].panel})`}>
-                  <Ornament name={tool.ornament} />
+                  <Ornament name={tool.ornament} threadLength={48} />
                 </span>
                 <div>
                   <h3 class="tool-list__name">
@@ -65,9 +65,11 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
                     </a>
                   </h3>
                   <p class="tool-list__what">{tool.what}</p>
-                  <a class="tool-list__site" href={tool.url} target="_blank" rel="noopener noreferrer">
-                    {host(tool.url)}
-                  </a>
+                  {tool.url && (
+                    <a class="tool-list__site" href={tool.url} target="_blank" rel="noopener noreferrer">
+                      {host(tool.url)}
+                    </a>
+                  )}
                 </div>
               </li>
             ))}

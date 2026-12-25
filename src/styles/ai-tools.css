@@ -15,6 +15,8 @@
   --spruce: #14492f;
   --wine: #8c1822;
   --ink: #14211d;
+  --frost: #b9d6df;
+  --lake: #2f6d8f;
 
   --tree-a: #17523a;
   --tree-b: #11432e;
@@ -293,16 +295,17 @@
 
 .tool-list__item {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 104px 1fr;
   gap: 20px;
   align-items: start;
 }
 
 .tool-list__art {
   display: block;
-  height: 104px;
-  padding: 24px 14px 0;
+  aspect-ratio: 1;
+  padding: 23px 21px 0;
   overflow: hidden;
+  border-radius: 50%;
   background: var(--panel);
 }
 

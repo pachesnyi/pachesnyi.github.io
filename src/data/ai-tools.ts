@@ -14,11 +14,12 @@ export interface AiTool {
   /** URL-safe id, used for share links like /ai-tools/#orca. Must be unique. */
   id: string;
   name: string;
-  url: string;
+  /** Leave out for ideas that aren’t a product: the card then has no link. */
+  url?: string;
   /**
-   * What hangs on the tree for this tool. One of: orca, goldfish, droplet,
-   * house, acorn, book, dots, watch, bell, bird, moon, drop, bauble, snowflake,
-   * mistletoe, pear, star.
+   * What hangs on the tree for this tool. One of: orca, goldfish, orb, bars,
+   * spiral, cube, dots, tower, gift, pin, arches, gingerbread, bell, bird, moon,
+   * drop, bauble, acorn, snowflake, mistletoe, pear, star.
    */
   ornament: OrnamentName;
   /** One factual line: what the tool is. */
@@ -34,16 +35,6 @@ export const toolsPage = {
   description:
     "Less obvious AI tools that developers might find useful, hung on a Christmas tree. Some changed how I work, and others are worth checking out.",
 };
-
-const placeholder = (n: number, ornament: OrnamentName): AiTool => ({
-  id: `tool-${n}`,
-  name: `Tool ${n}`,
-  url: "https://example.com",
-  ornament,
-  what: "TODO: one line on what this tool is.",
-  note: "TODO: how you use it, or why it is worth a look.",
-  draft: true,
-});
 
 export const tools: AiTool[] = [
   {
@@ -66,7 +57,7 @@ export const tools: AiTool[] = [
     id: "plink",
     name: "Plink",
     url: "https://plink.ihorkatkov.com/",
-    ornament: "droplet",
+    ornament: "orb",
     what: "An ambient AI assistant for Mac, currently in invite-only beta.",
     note: "My friend is building this. It listens in the background and lets you hand off a task to your personal agent in one click.",
   },
@@ -74,7 +65,7 @@ export const tools: AiTool[] = [
     id: "lm-studio",
     name: "LM Studio",
     url: "https://lmstudio.ai/",
-    ornament: "house",
+    ornament: "bars",
     what: "A desktop app for downloading and running AI models on your own computer.",
     note: "I think local models are going to matter a lot more as token costs add up. LM Studio is worth checking out if you want to start running models on your own machine.",
   },
@@ -82,7 +73,7 @@ export const tools: AiTool[] = [
     id: "granola",
     name: "Granola",
     url: "https://www.granola.ai/",
-    ornament: "acorn",
+    ornament: "spiral",
     what: "An AI notepad that turns rough meeting notes into clear summaries.",
     note: "I’ve used it for meeting notes for the past two years. The UI is simple, the summaries make it easy to catch up, and it works on my watch. I reach for Plink more often now since it also handles transcription.",
   },
@@ -90,7 +81,7 @@ export const tools: AiTool[] = [
     id: "notion",
     name: "Notion",
     url: "https://www.notion.com/",
-    ornament: "book",
+    ornament: "cube",
     what: "A workspace for notes, docs and projects, with connectors for AI agents.",
     note: "It’s my second brain. I keep notes on pretty much every part of my life there, and the AI connectors let me give agents the relevant context without having to explain it all again.",
   },
@@ -106,19 +97,39 @@ export const tools: AiTool[] = [
     id: "langwatch",
     name: "LangWatch",
     url: "https://langwatch.ai/",
-    ornament: "watch",
+    ornament: "tower",
     what: "Tracing, testing and evals for AI agents and LLM apps.",
     note: "Worth a look if you’re building agents and want to see what happened during a run and use evals to check whether a change actually made things better.",
   },
   {
-    id: "kling",
-    name: "Kling on ElevenLabs",
-    url: "https://join.elevenlabs.io/video/kling",
-    ornament: "bell",
-    what: "Kling’s AI video generation inside ElevenLabs, next to its voice and audio tools.",
-    note: "This came recommended for video generation. What caught my eye is that you can generate clips from prompts or references, then add voiceover, music, and sound effects in the same workspace.",
+    id: "boxd",
+    name: "boxd",
+    url: "https://boxd.sh/",
+    ornament: "gift",
+    what: "Isolated Linux machines in the cloud for developers and their coding agents.",
+    note: "It’s really easy to spin up a bunch of agents in parallel, each in its own cloud VM. They all get their own space to work, and my laptop doesn’t slow down.",
   },
-  placeholder(10, "snowflake"),
-  placeholder(11, "bird"),
-  placeholder(12, "star"),
+  {
+    id: "agentation",
+    name: "Agentation",
+    url: "https://www.agentation.com/",
+    ornament: "pin",
+    what: "Turns notes on your app’s interface into context for a coding agent.",
+    note: "Worth checking out if you build interfaces with agents. Click any element, leave a note, and paste it into your agent. No more explaining which button you mean.",
+  },
+  {
+    id: "notebooklm",
+    name: "NotebookLM",
+    url: "https://notebook.google.com/",
+    ornament: "arches",
+    what: "Google’s research assistant for your own files, now called Gemini Notebook.",
+    note: "Worth checking out when you have a pile of documents to get through. Add your files, ask questions about them, or turn them into slides, mind maps, and audio overviews.",
+  },
+  {
+    id: "your-own-harness",
+    name: "Build your own harness",
+    ornament: "gingerbread",
+    what: "An idea rather than a product: workflows, skills, and agents tailored to how you work.",
+    note: "There are plenty of great tools out there, but no single setup works for every use case. Start with something you do repeatedly and build a workflow around it.",
+  },
 ];

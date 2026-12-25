@@ -30,9 +30,11 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
             <p class="tool-card__note">{tool.note}</p>
 
-            <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer">
-              Visit {host(tool.url)}
-            </a>
+            {tool.url && (
+              <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer">
+                Visit {host(tool.url)}
+              </a>
+            )}
             {tool.draft && <p class="tool-card__draft">Draft, only visible in dev</p>}
           </div>
         </article>
