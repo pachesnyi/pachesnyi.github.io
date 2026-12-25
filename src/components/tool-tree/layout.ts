@@ -109,7 +109,7 @@ export function treeRows(seed = 24): BoughRow[] {
   return Array.from({ length: ROWS }, (_, row) => boughRow(row, rand)).reverse();
 }
 
-export const TRUNK = `M${CX - 25} ${TREE_BOTTOM - 60}L${CX + 23} ${TREE_BOTTOM - 60}L${CX + 30} ${VIEW_H + 40}L${CX - 32} ${VIEW_H + 40}Z`;
+export const TRUNK = `M${CX - 25} ${TREE_BOTTOM - 60}L${CX + 23} ${TREE_BOTTOM - 60}L${CX + 30} ${VIEW_H + 90}L${CX - 32} ${VIEW_H + 90}Z`;
 
 /** An eight-pointed star in a 100 × 100 box, with the four main points longest. */
 export const STAR = polygon(

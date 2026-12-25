@@ -15,6 +15,8 @@
   --spruce: #14492f;
   --wine: #8c1822;
   --ink: #14211d;
+  --frost: #b9d6df;
+  --lake: #2f6d8f;
 
   --tree-a: #17523a;
   --tree-b: #11432e;
@@ -111,6 +113,7 @@
 }
 
 .scene__copy {
+  position: relative;
   width: calc(100% - 40px);
   margin: 0 auto;
   padding-top: 32px;
@@ -151,6 +154,14 @@
   display: inline;
 }
 
+.snowfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .scene__snow {
   position: absolute;
   bottom: -1px;
@@ -165,7 +176,7 @@
 .tree {
   position: relative;
   width: min(100%, 560px);
-  margin: 12px auto clamp(24px, 4vw, 52px);
+  margin: 12px auto clamp(44px, 6vw, 80px);
 }
 
 .tree__art {
@@ -218,11 +229,171 @@
   outline-offset: 5px;
 }
 
+/* Set while the visitor is using a mouse or touch (see controller.ts). */
+.tree[data-pointer] :is(.ornament, .gift):focus-visible {
+  outline: none;
+}
+
+/* "Click to open", with an arrow. Gone for good once a visitor has opened a card. */
+.hint {
+  position: absolute;
+  top: var(--y);
+  left: calc(var(--x) + var(--size) * 0.56);
+  display: none;
+  width: max-content;
+  color: var(--sand);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.is-untouched .hint {
+  display: grid;
+  justify-items: start;
+  animation: hint-nudge 2.4s ease-in-out 3.4s infinite;
+}
+
+.hint__label {
+  animation: hint-in 0.5s ease-out 2s backwards;
+}
+
+.hint__tap {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint__click {
+    display: none;
+  }
+
+  .hint__tap {
+    display: inline;
+  }
+}
+
+.hint__arrow {
+  width: 66px;
+  margin-top: 4px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hint__arrow path {
+  stroke-dasharray: 1;
+  animation: hint-draw 0.7s ease-in-out 2.4s backwards;
+}
+
+.hint__arrow path + path {
+  animation-duration: 0.3s;
+  animation-delay: 3s;
+}
+
+/* Phones: little room beside the tree, so the label ends at the edge and the arrow drops from it. */
+@media (max-width: 679px) {
+  .hint {
+    right: 14px;
+    left: calc(var(--x) + var(--size) * 0.6);
+    width: auto;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .is-untouched .hint {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: end;
+  }
+
+  .hint__arrow {
+    width: min(100%, 50px);
+    justify-self: start;
+  }
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hint-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
+@keyframes hint-nudge {
+  50% {
+    translate: 5px -3px;
+  }
+}
+
+/* The gift stands on the snow, in front of the hill. */
+.gift {
+  position: absolute;
+  right: 2%;
+  bottom: -8%;
+  z-index: 1;
+  width: 25%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift__sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: var(--star);
+}
+
+.gift__sparkles path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.gift__sparkles path:nth-child(2) {
+  animation-delay: -1.3s;
+}
+
+.gift__sparkles path:nth-child(3) {
+  animation-delay: -2.5s;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+    transform: scale(0.45);
+  }
+}
+
+.gift:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 5px;
+}
+
+/* The button itself never moves, so the area you hover and click stays put. */
 .ornament__swing {
   display: block;
+  pointer-events: none;
   transform: rotate(var(--tilt));
   transform-origin: 50% -14%;
-  animation: hang 1.6s cubic-bezier(0.35, 0.1, 0.25, 1) calc(var(--i) * 45ms) backwards;
+  animation:
+    hang 1.6s cubic-bezier(0.35, 0.1, 0.25, 1) calc(var(--i) * 45ms) backwards,
+    breeze calc(4.6s + var(--pace) * 0.45s) calc(1.6s + var(--i) * 45ms) infinite;
 }
 
 /* The tree is dressed once on load: each ornament sways to rest. */
@@ -238,26 +409,26 @@
   }
 }
 
-@media (hover: hover) {
-  .ornament:hover {
-    z-index: 1;
+/* Then a light wind keeps them moving, each at its own pace. */
+@keyframes breeze {
+  0%,
+  100% {
+    transform: rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.6, 1);
   }
-
-  .ornament:hover .ornament__swing {
-    animation: sway 1.4s ease-in-out;
+  27% {
+    transform: rotate(calc(var(--tilt) + 2.8deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  74% {
+    transform: rotate(calc(var(--tilt) - 2deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.4);
   }
 }
 
-@keyframes sway {
-  25% {
-    transform: rotate(calc(var(--tilt) + 6deg));
-  }
-  60% {
-    transform: rotate(calc(var(--tilt) - 4deg));
-  }
-  85% {
-    transform: rotate(calc(var(--tilt) + 1deg));
-  }
+/* Hold still behind an open card. */
+html:has(.tool-dialog[open]) .ornament__swing {
+  animation-play-state: paused;
 }
 
 /* The thread bow is untied once a tool has been opened. */
@@ -293,16 +464,17 @@
 
 .tool-list__item {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: 104px 1fr;
   gap: 20px;
   align-items: start;
 }
 
 .tool-list__art {
   display: block;
-  height: 104px;
-  padding: 24px 14px 0;
+  aspect-ratio: 1;
+  padding: 23px 21px 0;
   overflow: hidden;
+  border-radius: 50%;
   background: var(--panel);
 }
 
@@ -332,6 +504,19 @@
   color: var(--label);
   font-size: 1.0625rem;
   font-weight: 600;
+}
+
+.tool-list-title--gift {
+  margin: 72px 0 32px;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.tool-list__item--gift {
+  max-width: 560px;
+}
+
+.tool-list__item--gift .tool-list__art {
+  padding-top: 19px;
 }
 
 /* Card */
@@ -367,6 +552,7 @@ html:has(.tool-dialog[open]) {
 }
 
 .tool-card__art {
+  position: relative;
   display: grid;
   height: 40dvh;
   min-height: 220px;
@@ -376,6 +562,7 @@ html:has(.tool-dialog[open]) {
 }
 
 .tool-card__ornament {
+  position: relative;
   width: min(48%, 24dvh);
   aspect-ratio: 1;
 }
@@ -422,7 +609,6 @@ html:has(.tool-dialog[open]) {
 
 .tool-card__cta {
   display: inline-block;
-  margin-top: 30px;
   padding: 11px 22px 13px;
   background: var(--cta);
   color: var(--cta-text);
@@ -435,6 +621,45 @@ html:has(.tool-dialog[open]) {
 .tool-card__cta:hover {
   background: color-mix(in srgb, var(--cta) 84%, var(--text));
   color: var(--cta-text);
+}
+
+.tool-card__offer {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.tool-card__offer-title {
+  margin: 0;
+  color: var(--title);
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.tool-card__offer-text {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.tool-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 30px;
+}
+
+.tool-card__offer .tool-card__actions {
+  margin-top: 20px;
+}
+
+.tool-card__alt {
+  color: var(--text);
+  font-size: 1.125rem;
+  text-underline-offset: 4px;
 }
 
 .tool-card__draft {
@@ -511,6 +736,74 @@ html:has(.tool-dialog[open]) {
   }
 }
 
+/* Opening a tool: the ornament swings to rest on its thread and the text settles in. */
+.tool-card:not(.tool-card--standing) .ornament-art {
+  transform-origin: 50% -150%;
+  animation: drift 7s 0.6s infinite;
+}
+
+.tool-card.enter-open:not(.tool-card--standing) .ornament-art {
+  animation:
+    settle 1.5s cubic-bezier(0.35, 0.1, 0.25, 1),
+    drift 7s 1.5s infinite;
+}
+
+/* The same light wind as on the tree, for as long as the card is open. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.6, 1);
+  }
+  27% {
+    transform: rotate(1.7deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  74% {
+    transform: rotate(-1.5deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.4);
+  }
+}
+
+.enter-open .tool-card__text > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.enter-open .tool-card__text > :nth-child(1) {
+  animation-delay: 0.16s;
+}
+
+.enter-open .tool-card__text > :nth-child(2) {
+  animation-delay: 0.24s;
+}
+
+.enter-open .tool-card__text > :nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.enter-open .tool-card__text > :nth-child(n + 4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes settle {
+  0% {
+    transform: rotate(5deg);
+  }
+  45% {
+    transform: rotate(-2.6deg);
+  }
+  75% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
 /* The ornament's trip between tree and card. */
 ::view-transition-group(tool-ornament) {
   z-index: 1;
@@ -526,8 +819,12 @@ html:has(.tool-dialog[open]) {
 /* Tablets: tuck the tree up beside the intro. */
 
 @media (min-width: 680px) and (max-width: 899px) {
+  .scene__intro {
+    max-width: 40ch;
+  }
+
   .tree {
-    margin-top: -110px;
+    margin-top: -64px;
     margin-right: 20px;
   }
 }
@@ -611,17 +908,22 @@ html:has(.tool-dialog[open]) {
   }
 
   .tree {
-    width: min(100%, calc((100svh - 84px) * 0.77), 720px);
+    width: min(100%, calc((100svh - 112px) * 0.77), 720px);
     min-width: 440px;
-    margin: 20px 0 clamp(24px, 4vw, 52px) auto;
+    margin: 20px 0 clamp(44px, 6vw, 80px) auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .is-untouched .hint,
+  .hint__label,
+  .hint__arrow path,
   .ornament__swing,
-  .ornament:hover .ornament__swing,
+  .gift__sparkles path,
   .tool-card__ornament,
-  .tool-card__text {
+  .tool-card__ornament .ornament-art,
+  .tool-card__text,
+  .tool-card__text > * {
     animation: none !important;
   }
 }

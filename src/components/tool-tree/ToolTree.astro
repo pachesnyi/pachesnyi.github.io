@@ -5,11 +5,15 @@ import { STAR, TOPPER, TRUNK, VIEW_H, VIEW_W, placeOrnaments, treeRows } from ".
 
 interface Props {
   tools: AiTool[];
+  /** Stands beside the tree instead of hanging on it. */
+  gift?: AiTool;
 }
 
-const { tools } = Astro.props;
+const { tools, gift } = Astro.props;
 const rows = treeRows();
 const spots = placeOrnaments(tools.length);
+/** The "click to open" arrow points at this ornament: the first one on the right, away from the headline. */
+const hinted = spots[Math.min(2, spots.length - 1)];
 const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`;
 ---
 
@@ -49,12 +53,51 @@ const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`
         data-tool-id={tool.id}
         aria-haspopup="dialog"
         aria-label={`Open ${tool.name}`}
-        style={`--x: ${pct(spots[i].x, VIEW_W)}; --y: ${pct(spots[i].y, VIEW_H)}; --size: ${pct(spots[i].size, VIEW_W)}; --tilt: ${spots[i].tilt}deg; --i: ${i}`}
+        style={`--x: ${pct(spots[i].x, VIEW_W)}; --y: ${pct(spots[i].y, VIEW_H)}; --size: ${pct(spots[i].size, VIEW_W)}; --tilt: ${spots[i].tilt}deg; --i: ${i}; --pace: ${(i * 5) % 7}`}
       >
         <span class="ornament__swing">
           <Ornament name={tool.ornament} tied />
         </span>
       </button>
     ))
+  }
+
+  {
+    gift && (
+      <button
+        class="gift"
+        type="button"
+        data-tool-id={gift.id}
+        data-uncounted
+        aria-haspopup="dialog"
+        aria-label={`Open the gift: ${gift.name}`}
+      >
+        <Ornament name={gift.ornament} />
+        <svg class="gift__sparkles" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <path d="M-6.0 22.0L-4.8 28.8L2.0 30.0L-4.8 31.2L-6.0 38.0L-7.2 31.2L-14.0 30.0L-7.2 28.8Z" />
+          <path d="M103.0 10.0L103.9 15.1L109.0 16.0L103.9 16.9L103.0 22.0L102.1 16.9L97.0 16.0L102.1 15.1Z" />
+          <path d="M22.0 -11.0L22.8 -6.8L27.0 -6.0L22.8 -5.2L22.0 -1.0L21.2 -5.2L17.0 -6.0L21.2 -6.8Z" />
+        </svg>
+      </button>
+    )
+  }
+
+  {
+    hinted && (
+      <div
+        class="hint"
+        aria-hidden="true"
+        style={`--x: ${pct(hinted.x, VIEW_W)}; --y: ${pct(hinted.y, VIEW_H)}; --size: ${pct(hinted.size, VIEW_W)}`}
+      >
+        <span class="hint__label">
+          <span class="hint__click">Click</span>
+          <span class="hint__tap">Tap</span> to open
+        </span>
+        <svg class="hint__arrow" viewBox="0 0 80 60" focusable="false">
+          <path pathLength="1" d="M60 4C68 28 48 47 7 48" />
+          <path pathLength="1" d="M20 38C15 42 11 45 7 48C12 50 17 53 21 57" />
+        </svg>
+      </div>
+    )
   }
 </div>
