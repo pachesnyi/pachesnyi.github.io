@@ -64,7 +64,7 @@ export const tools: AiTool[] = [
     url: "https://plink.ihorkatkov.com/",
     ornament: "orb",
     what: "An ambient voice assistant for Mac that also works with smart glasses.",
-    note: "It listens in the background and lets you hand a task off to your personal agent in one click. I think that could change how you handle follow-ups from meetings and things that come up in daily life.",
+    note: "It listens in the background and lets you hand a task off to your personal agent in one click. It’s changed how I handle follow-ups from meetings and things that come up in daily life.",
     referral: true,
   },
   {
@@ -73,7 +73,7 @@ export const tools: AiTool[] = [
     url: "https://lmstudio.ai/",
     ornament: "bars",
     what: "A desktop app for downloading and running AI models on your own computer.",
-    note: "I think local models will matter more as token costs add up. I tried running Qwen locally with LM Studio and was surprised by how many everyday tasks it could already handle.",
+    note: "I think local models will matter more as token costs add up. I run Qwen locally with LM Studio, and I’m surprised by how many everyday tasks it can already handle.",
   },
   {
     id: "granola",
@@ -97,7 +97,7 @@ export const tools: AiTool[] = [
     url: "https://openai.com/index/introducing-dots/",
     ornament: "dots",
     what: "Always-on assistants from OpenAI that keep working in the background, inside ChatGPT.",
-    note: "I started with self-hosted OpenClaw, then moved to Hermes. What interests me about Dots is that ChatGPT already has a lot of context about me, so it makes sense to use it to coordinate tasks that can run in parallel in the background.",
+    note: "I started with self-hosted OpenClaw, then moved to Hermes. ChatGPT already has a lot of context about me, so I use Dots to coordinate tasks that run in parallel in the background.",
   },
   {
     id: "langwatch",
