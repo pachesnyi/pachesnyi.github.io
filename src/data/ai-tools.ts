@@ -18,7 +18,7 @@ export interface AiTool {
   url?: string;
   /**
    * What hangs on the tree for this tool. One of: orca, goldfish, orb, bars,
-   * spiral, cube, dots, tower, gift, pin, arches, gingerbread, bell, bird, moon,
+   * spiral, cube, dots, tower, gift, pin, arches, letter, bell, bird, moon,
    * drop, bauble, acorn, snowflake, mistletoe, pear, star.
    */
   ornament: OrnamentName;
@@ -50,16 +50,16 @@ export const tools: AiTool[] = [
     name: "Goldfish",
     url: "https://goldfish.sh/",
     ornament: "goldfish",
-    what: "A private memory app for macOS and Windows that remembers your work and writes replies in your tone, anywhere you type.",
-    note: "One of my best finds of 2026. It adapts to how I write, so I can get messages out faster and give my agents clearer, more precise instructions.",
+    what: "A private memory app for macOS and Windows.",
+    note: "It’s like a second brain stored locally on your laptop. It keeps track of your work, sends reminders, and helps you write replies in your own tone. One of my favorite features is being able to dictate a prompt and tweak it on the fly.",
   },
   {
     id: "plink",
     name: "Plink",
     url: "https://plink.ihorkatkov.com/",
     ornament: "orb",
-    what: "An ambient AI assistant for Mac, currently in invite-only beta.",
-    note: "My friend is building this. It listens in the background and lets you hand off a task to your personal agent in one click.",
+    what: "An ambient voice assistant for Mac that also works with smart glasses. Currently in invite-only beta.",
+    note: "It listens in the background and lets you hand a task off to your personal agent in one click. I think that could change how you handle follow-ups from meetings and things that come up in daily life.",
   },
   {
     id: "lm-studio",
@@ -67,7 +67,7 @@ export const tools: AiTool[] = [
     url: "https://lmstudio.ai/",
     ornament: "bars",
     what: "A desktop app for downloading and running AI models on your own computer.",
-    note: "I think local models are going to matter a lot more as token costs add up. LM Studio is worth checking out if you want to start running models on your own machine.",
+    note: "I think local models will matter more as token costs add up. I tried running Qwen locally with LM Studio and was surprised by how many everyday tasks it could already handle.",
   },
   {
     id: "granola",
@@ -99,7 +99,7 @@ export const tools: AiTool[] = [
     url: "https://langwatch.ai/",
     ornament: "tower",
     what: "Tracing, testing and evals for AI agents and LLM apps.",
-    note: "Worth a look if you’re building agents and want to see what happened during a run and use evals to check whether a change actually made things better.",
+    note: "I’ve used LangWatch to see what happened during agent runs and run evals to check whether a change actually made things better.",
   },
   {
     id: "boxd",
@@ -107,7 +107,7 @@ export const tools: AiTool[] = [
     url: "https://boxd.sh/",
     ornament: "gift",
     what: "Isolated Linux machines in the cloud for developers and their coding agents.",
-    note: "It’s really easy to spin up a bunch of agents in parallel, each in its own cloud VM. They all get their own space to work, and my laptop doesn’t slow down.",
+    note: "I use boxd to run agents in isolated cloud environments. I can spin up a bunch in parallel without bogging down my laptop.",
   },
   {
     id: "agentation",
@@ -115,7 +115,7 @@ export const tools: AiTool[] = [
     url: "https://www.agentation.com/",
     ornament: "pin",
     what: "Turns notes on your app’s interface into context for a coding agent.",
-    note: "Worth checking out if you build interfaces with agents. Click any element, leave a note, and paste it into your agent. No more explaining which button you mean.",
+    note: "I’ve used it to make quick changes to specific parts of a page. I can point to the exact element and give the agent context instead of trying to describe where it is.",
   },
   {
     id: "notebooklm",
@@ -123,13 +123,23 @@ export const tools: AiTool[] = [
     url: "https://notebook.google.com/",
     ornament: "arches",
     what: "Google’s research assistant for your own files, now called Gemini Notebook.",
-    note: "Worth checking out when you have a pile of documents to get through. Add your files, ask questions about them, or turn them into slides, mind maps, and audio overviews.",
+    note: "I use it for learning. When I’m trying to understand a topic, it helps to turn the material into a mind map, a podcast-style overview, or a diagram.",
   },
   {
-    id: "your-own-harness",
-    name: "Build your own harness",
-    ornament: "gingerbread",
-    what: "An idea rather than a product: workflows, skills, and agents tailored to how you work.",
-    note: "There are plenty of great tools out there, but no single setup works for every use case. Start with something you do repeatedly and build a workflow around it.",
+    id: "resend",
+    name: "Resend",
+    url: "https://resend.com/",
+    ornament: "letter",
+    what: "An email platform for developers.",
+    note: "I use it for email. It’s easy to set up for an MVP, so you can capture leads, validate your idea, and find your first customers.",
   },
 ];
+
+/** The gift box beside the tree: an idea, not a tool, so it isn’t counted in the progress. */
+export const gift: AiTool = {
+  id: "your-own-harness",
+  name: "Build your own harness",
+  ornament: "present",
+  what: "An idea rather than a product: workflows, skills, and agents tailored to how you work.",
+  note: "There are plenty of great tools out there, but no single setup works for every use case. Start with something you do repeatedly and build a workflow around it.",
+};

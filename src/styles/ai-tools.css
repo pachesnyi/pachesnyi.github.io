@@ -113,6 +113,7 @@
 }
 
 .scene__copy {
+  position: relative;
   width: calc(100% - 40px);
   margin: 0 auto;
   padding-top: 32px;
@@ -151,6 +152,14 @@
 
 .is-complete .scene__progress-done {
   display: inline;
+}
+
+.scene__snowfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .scene__snow {
@@ -220,11 +229,40 @@
   outline-offset: 5px;
 }
 
+/* Set while the visitor is using a mouse or touch (see controller.ts). */
+.tree[data-pointer] :is(.ornament, .gift):focus-visible {
+  outline: none;
+}
+
+/* The gift stands on the snow, in front of the hill. */
+.gift {
+  position: absolute;
+  bottom: -5.5%;
+  left: 3%;
+  z-index: 1;
+  width: 17.5%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 5px;
+}
+
+/* The button itself never moves, so the area you hover and click stays put. */
 .ornament__swing {
   display: block;
+  pointer-events: none;
   transform: rotate(var(--tilt));
   transform-origin: 50% -14%;
-  animation: hang 1.6s cubic-bezier(0.35, 0.1, 0.25, 1) calc(var(--i) * 45ms) backwards;
+  animation:
+    hang 1.6s cubic-bezier(0.35, 0.1, 0.25, 1) calc(var(--i) * 45ms) backwards,
+    breeze calc(4.6s + var(--pace) * 0.45s) calc(1.6s + var(--i) * 45ms) infinite;
 }
 
 /* The tree is dressed once on load: each ornament sways to rest. */
@@ -240,26 +278,26 @@
   }
 }
 
-@media (hover: hover) {
-  .ornament:hover {
-    z-index: 1;
+/* Then a light wind keeps them moving, each at its own pace. */
+@keyframes breeze {
+  0%,
+  100% {
+    transform: rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.6, 1);
   }
-
-  .ornament:hover .ornament__swing {
-    animation: sway 1.4s ease-in-out;
+  27% {
+    transform: rotate(calc(var(--tilt) + 2.8deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  74% {
+    transform: rotate(calc(var(--tilt) - 2deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.4);
   }
 }
 
-@keyframes sway {
-  25% {
-    transform: rotate(calc(var(--tilt) + 6deg));
-  }
-  60% {
-    transform: rotate(calc(var(--tilt) - 4deg));
-  }
-  85% {
-    transform: rotate(calc(var(--tilt) + 1deg));
-  }
+/* Hold still behind an open card. */
+html:has(.tool-dialog[open]) .ornament__swing {
+  animation-play-state: paused;
 }
 
 /* The thread bow is untied once a tool has been opened. */
@@ -335,6 +373,19 @@
   color: var(--label);
   font-size: 1.0625rem;
   font-weight: 600;
+}
+
+.tool-list-title--gift {
+  margin: 72px 0 32px;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.tool-list__item--gift {
+  max-width: 560px;
+}
+
+.tool-list__item--gift .tool-list__art {
+  padding-top: 19px;
 }
 
 /* Card */
@@ -514,6 +565,51 @@ html:has(.tool-dialog[open]) {
   }
 }
 
+/* Opening a tool: the ornament swings to rest on its thread and the text settles in. */
+.enter-open:not(.tool-card--standing) .ornament-art {
+  transform-origin: 50% -150%;
+  animation: settle 1.5s cubic-bezier(0.35, 0.1, 0.25, 1);
+}
+
+.enter-open .tool-card__text > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.enter-open .tool-card__text > :nth-child(1) {
+  animation-delay: 0.16s;
+}
+
+.enter-open .tool-card__text > :nth-child(2) {
+  animation-delay: 0.24s;
+}
+
+.enter-open .tool-card__text > :nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.enter-open .tool-card__text > :nth-child(n + 4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes settle {
+  0% {
+    transform: rotate(5deg);
+  }
+  45% {
+    transform: rotate(-2.6deg);
+  }
+  75% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
 /* The ornament's trip between tree and card. */
 ::view-transition-group(tool-ornament) {
   z-index: 1;
@@ -622,9 +718,10 @@ html:has(.tool-dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .ornament__swing,
-  .ornament:hover .ornament__swing,
   .tool-card__ornament,
-  .tool-card__text {
+  .tool-card__ornament .ornament-art,
+  .tool-card__text,
+  .tool-card__text > * {
     animation: none !important;
   }
 }

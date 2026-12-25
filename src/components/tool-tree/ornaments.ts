@@ -17,7 +17,8 @@ interface Part {
 }
 
 interface OrnamentArt {
-  hang: [number, number];
+  /** Where the thread is tied. Leave out for things that stand on the ground. */
+  hang?: [number, number];
   /** The colour that fills the screen when this tool is opened. Use one the ornament doesn't contain. */
   panel: Tone;
   /** Leave out for line-only ornaments. */
@@ -74,8 +75,7 @@ const GIFT_BOW =
 const ARCH_OUTER = "M14.8 79.8L14.8 65.8A35.4 35.4 0 0 1 85.5 65.8L85.5 79.8";
 const ARCH_MIDDLE = "M14.8 79.8L14.8 68.3A27.5 27.5 0 0 1 69.7 68.3L69.7 79.8";
 const ARCH_INNER = "M14.8 79.8L14.8 68.3A19.6 19.6 0 0 1 53.9 68.3L53.9 79.8";
-const GINGER_LIMBS = "M50 46L50 64M50 50L23 44M50 50L77 44M50 64L35 88M50 64L65 88";
-const GINGER_HEAD = dot(50, 27, 16);
+const RESEND_R = "M55.3 30.48c9.11 0 14.53 5.42 14.53 12.61 0 7.19 -5.42 12.61 -14.53 12.61h-4.6L73.57 77.52H57.41L40 60.98c-1.25 -1.15 -1.82 -2.49 -1.82 -3.64 0 -1.63 1.15 -3.07 3.36 -3.69l8.97 -2.4c3.4 -0.91 5.75 -3.55 5.75 -7 0 -4.22 -3.45 -6.67 -7.72 -6.67H26.53V30.48H55.3Z";
 const PIN = "M13 55L13 83C13 88 17 92 22 92L50 92A37 37 0 1 0 13 55Z";
 
 const STAR_POINTS = Array.from({ length: 16 }, (_, i) => {
@@ -95,6 +95,11 @@ const FLAKE = Array.from({ length: 6 }, (_, i) => {
   };
   return `M50 55L${point(40, 0)}M${point(33, 0.36)}L${point(23, 0)}L${point(33, -0.36)}M${point(20, 0.42)}L${point(12, 0)}L${point(20, -0.42)}`;
 }).join("");
+
+const PRESENT_BOX = "M14 46L86 46L86 95C86 96 85 97 84 97L16 97C15 97 14 96 14 95Z";
+const PRESENT_LID = "M10 32L90 32C91 32 92 33 92 34L92 48L8 48L8 34C8 33 9 32 10 32Z";
+const PRESENT_BOW =
+  "M50 32C40 12 18 5 15 17C12 29 34 34 50 32Z M50 32C60 12 82 5 85 17C88 29 66 34 50 32Z";
 
 const art = {
   orca: {
@@ -215,19 +220,26 @@ const art = {
       { d: ARCH_INNER, stroke: "brass", width: 9.2 },
     ],
   },
-  gingerbread: {
-    hang: [50, 11],
-    panel: "spruce",
-    silhouette: GINGER_HEAD,
+  letter: {
+    hang: [50, 16],
+    panel: "garnet",
+    silhouette: TILE,
     parts: [
-      { d: GINGER_LIMBS, stroke: "ivory", width: 21.2 },
-      { d: GINGER_HEAD, fill: "brass" },
-      { d: GINGER_LIMBS, stroke: "brass", width: 18 },
-      { d: "M24 36L21 52M76 36L79 52M28 82L41 90M72 82L59 90", stroke: "ivory", width: 2.4 },
-      { d: `${dot(44, 25, 2)}${dot(56, 25, 2)}`, fill: "ink" },
-      { d: "M43 31C46 35.5 54 35.5 57 31", stroke: "ink", width: 1.8 },
-      { d: "M50 45L39 40L39 50ZM50 45L61 40L61 50Z", fill: "garnet" },
-      { d: `${dot(50, 56, 2.4)}${dot(50, 65, 2.4)}`, fill: "garnet" },
+      { d: TILE, fill: "ink" },
+      { d: RESEND_R, fill: "ivory" },
+    ],
+  },
+  present: {
+    panel: "wine",
+    silhouette: `${PRESENT_BOX}${PRESENT_LID}${PRESENT_BOW}`,
+    parts: [
+      { d: PRESENT_BOX, fill: "spruce" },
+      { d: "M14 48L86 48L86 53L14 53Z", fill: "ink" },
+      { d: PRESENT_LID, fill: "spruce" },
+      { d: "M43 32L57 32L57 97L43 97Z", fill: "brass" },
+      { d: PRESENT_BOW, fill: "brass" },
+      { d: "M45 29C37 18 25 13 21 18M55 29C63 18 75 13 79 18", stroke: "wine", width: 1.6 },
+      { d: dot(50, 31, 5.5), fill: "ivory" },
     ],
   },
   bell: {

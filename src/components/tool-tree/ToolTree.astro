@@ -5,9 +5,11 @@ import { STAR, TOPPER, TRUNK, VIEW_H, VIEW_W, placeOrnaments, treeRows } from ".
 
 interface Props {
   tools: AiTool[];
+  /** Stands beside the tree instead of hanging on it. */
+  gift?: AiTool;
 }
 
-const { tools } = Astro.props;
+const { tools, gift } = Astro.props;
 const rows = treeRows();
 const spots = placeOrnaments(tools.length);
 const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`;
@@ -49,12 +51,27 @@ const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`
         data-tool-id={tool.id}
         aria-haspopup="dialog"
         aria-label={`Open ${tool.name}`}
-        style={`--x: ${pct(spots[i].x, VIEW_W)}; --y: ${pct(spots[i].y, VIEW_H)}; --size: ${pct(spots[i].size, VIEW_W)}; --tilt: ${spots[i].tilt}deg; --i: ${i}`}
+        style={`--x: ${pct(spots[i].x, VIEW_W)}; --y: ${pct(spots[i].y, VIEW_H)}; --size: ${pct(spots[i].size, VIEW_W)}; --tilt: ${spots[i].tilt}deg; --i: ${i}; --pace: ${(i * 5) % 7}`}
       >
         <span class="ornament__swing">
           <Ornament name={tool.ornament} tied />
         </span>
       </button>
     ))
+  }
+
+  {
+    gift && (
+      <button
+        class="gift"
+        type="button"
+        data-tool-id={gift.id}
+        data-uncounted
+        aria-haspopup="dialog"
+        aria-label={`Open the gift: ${gift.name}`}
+      >
+        <Ornament name={gift.ornament} />
+      </button>
+    )
   }
 </div>

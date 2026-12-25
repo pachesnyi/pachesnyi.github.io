@@ -7,7 +7,7 @@ import ToolDialog from "../components/tool-tree/ToolDialog.astro";
 import ToolTree from "../components/tool-tree/ToolTree.astro";
 import Ornament from "../components/tool-tree/Ornament.astro";
 import { ornaments } from "../components/tool-tree/ornaments";
-import { tools as allTools, toolsPage } from "../data/ai-tools";
+import { gift, tools as allTools, toolsPage } from "../data/ai-tools";
 
 // Drafts are visible in dev so you can preview them, and left out of production builds.
 const tools = import.meta.env.PROD ? allTools.filter((tool) => !tool.draft) : allTools;
@@ -18,6 +18,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 <BaseLayout title={toolsPage.title} description={toolsPage.description} header={false} themeColor="#b0232d">
   <div class="tools">
     <section class="scene" data-tool-scene aria-labelledby="tools-title">
+      <canvas class="scene__snowfall" data-snowfall aria-hidden="true"></canvas>
       <div class="scene__copy">
         <h1 id="tools-title" class="scene__title">{toolsPage.title}</h1>
         {
@@ -40,7 +41,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
           )
         }
       </div>
-      <ToolTree tools={tools} />
+      <ToolTree tools={tools} gift={gift} />
       <svg class="scene__snow" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 44C260 8 520 4 800 26C1060 46 1260 52 1440 30L1440 81L0 81Z"></path>
       </svg>
@@ -74,16 +75,34 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
               </li>
             ))}
           </ul>
+
+          <h2 class="tool-list-title tool-list-title--gift">And one gift beside it</h2>
+          <div class="tool-list__item tool-list__item--gift">
+            <span class="tool-list__art" style={`--panel: var(--${ornaments[gift.ornament].panel})`}>
+              <Ornament name={gift.ornament} />
+            </span>
+            <div>
+              <h3 class="tool-list__name">
+                <a href={`#${gift.id}`} data-open-tool={gift.id}>
+                  {gift.name}
+                </a>
+              </h3>
+              <p class="tool-list__what">{gift.what}</p>
+            </div>
+          </div>
         </section>
       )
     }
 
-    {total > 0 && <ToolDialog tools={tools} />}
+    {total > 0 && <ToolDialog tools={[...tools, gift]} />}
   </div>
 </BaseLayout>
 
 <script>
   import { initToolTree } from "../components/tool-tree/controller";
 
+  import { initSnowfall } from "../components/tool-tree/snowfall";
+
   initToolTree();
+  initSnowfall();
 </script>

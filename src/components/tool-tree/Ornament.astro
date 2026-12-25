@@ -11,11 +11,11 @@ interface Props {
 
 const { name, tied = false, threadLength = 14 } = Astro.props;
 const { hang, silhouette, parts } = ornaments[name];
-const [hx, hy] = hang;
+const [hx, hy] = hang ?? [50, 0];
 ---
 
 <svg class="ornament-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-  <path d={`M${hx} ${hy}L${hx} ${-threadLength}`} stroke="var(--thread)" stroke-width="1" fill="none"></path>
+  {hang && <path d={`M${hx} ${hy}L${hx} ${-threadLength}`} stroke="var(--thread)" stroke-width="1" fill="none" />}
   {silhouette && <path class="ornament-edge" d={silhouette} fill="var(--edge)" stroke="var(--edge)" stroke-width="3.2" stroke-linejoin="round" />}
   {
     parts.map((part) =>
@@ -34,7 +34,7 @@ const [hx, hy] = hang;
     )
   }
   {
-    tied && (
+    tied && hang && (
       <path
         class="bow"
         transform={`translate(${hx} ${hy - 11}) scale(0.86)`}

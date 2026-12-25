@@ -15,7 +15,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
   <div class="tool-dialog__viewport" data-dialog-viewport>
     {
       tools.map((tool) => (
-        <article class="tool-card" data-tool-card={tool.id} hidden>
+        <article class:list={["tool-card", { "tool-card--standing": !ornaments[tool.ornament].hang }]} data-tool-card={tool.id} hidden>
           <div class="tool-card__art" style={`--panel: var(--${ornaments[tool.ornament].panel})`}>
             <div class="tool-card__ornament" data-card-art>
               <Ornament name={tool.ornament} threadLength={300} />
