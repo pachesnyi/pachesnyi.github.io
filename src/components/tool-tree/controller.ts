@@ -53,6 +53,8 @@ export function initToolTree() {
     ornaments.forEach((ornament, i) => ornament.classList.toggle("is-open", opened.has(ids[i])));
     const done = counted.filter((id) => opened.has(id)).length;
     if (progressCount) progressCount.textContent = String(done);
+    // Until the first card is opened, an arrow shows that ornaments can be clicked.
+    scene!.classList.toggle("is-untouched", opened.size === 0);
     scene!.classList.toggle("is-complete", done === counted.length);
   }
 

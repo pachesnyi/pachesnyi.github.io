@@ -234,6 +234,109 @@
   outline: none;
 }
 
+/* "Click to open", with an arrow. Gone for good once a visitor has opened a card. */
+.hint {
+  position: absolute;
+  top: var(--y);
+  left: calc(var(--x) - var(--size) * 0.56);
+  display: none;
+  width: max-content;
+  color: var(--sand);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+  transform: translate(-100%, -100%);
+}
+
+.is-untouched .hint {
+  display: grid;
+  justify-items: end;
+  animation: hint-nudge 2.4s ease-in-out 3.4s infinite;
+}
+
+.hint__label {
+  animation: hint-in 0.5s ease-out 2s backwards;
+}
+
+.hint__tap {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint__click {
+    display: none;
+  }
+
+  .hint__tap {
+    display: inline;
+  }
+}
+
+.hint__arrow {
+  width: 66px;
+  margin-top: 4px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hint__arrow path {
+  stroke-dasharray: 1;
+  animation: hint-draw 0.7s ease-in-out 2.4s backwards;
+}
+
+.hint__arrow path + path {
+  animation-duration: 0.3s;
+  animation-delay: 3s;
+}
+
+/* Phones: little room beside the tree, so the label starts at the edge and the arrow drops from it. */
+@media (max-width: 679px) {
+  .hint {
+    right: calc(100% - var(--x) + var(--size) * 0.64);
+    left: 14px;
+    width: auto;
+    font-size: 1rem;
+    white-space: nowrap;
+    transform: translateY(-100%);
+  }
+
+  .is-untouched .hint {
+    justify-items: start;
+  }
+
+  .hint__arrow {
+    width: min(100%, 50px);
+    justify-self: end;
+  }
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hint-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
+@keyframes hint-nudge {
+  50% {
+    translate: -5px -3px;
+  }
+}
+
 /* The gift stands on the snow, in front of the hill. */
 .gift {
   position: absolute;
@@ -812,6 +915,9 @@ html:has(.tool-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .is-untouched .hint,
+  .hint__label,
+  .hint__arrow path,
   .ornament__swing,
   .gift__sparkles path,
   .tool-card__ornament,
