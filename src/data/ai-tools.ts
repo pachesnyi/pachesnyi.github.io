@@ -26,6 +26,8 @@ export interface AiTool {
   what: string;
   /** Your take, in your own words: how you use it, or why it is worth a look. */
   note: string;
+  /** Adds an “Ask me for a referral” email link next to the visit button. */
+  referral?: boolean;
   /** An extra invitation under the note, with buttons to email or message you. */
   offer?: { title: string; text: string; cta: string; subject: string };
   draft?: boolean;
@@ -54,6 +56,7 @@ export const tools: AiTool[] = [
     ornament: "goldfish",
     what: "A private memory app for macOS and Windows.",
     note: "It’s like a second brain stored locally on your laptop. It keeps track of your work, sends reminders, and helps you write replies in your own tone. One of my favorite features is being able to dictate a prompt and tweak it on the fly.",
+    referral: true,
   },
   {
     id: "plink",
@@ -62,6 +65,7 @@ export const tools: AiTool[] = [
     ornament: "orb",
     what: "An ambient voice assistant for Mac that also works with smart glasses.",
     note: "It listens in the background and lets you hand a task off to your personal agent in one click. I think that could change how you handle follow-ups from meetings and things that come up in daily life.",
+    referral: true,
   },
   {
     id: "lm-studio",

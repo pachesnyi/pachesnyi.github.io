@@ -506,7 +506,6 @@ html:has(.tool-dialog[open]) {
 
 .tool-card__cta {
   display: inline-block;
-  margin-top: 30px;
   padding: 11px 22px 13px;
   background: var(--cta);
   color: var(--cta-text);
@@ -542,16 +541,16 @@ html:has(.tool-dialog[open]) {
   font-size: 1.25rem;
 }
 
-.tool-card__offer-actions {
+.tool-card__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 22px;
-  margin-top: 20px;
+  margin-top: 30px;
 }
 
-.tool-card__offer .tool-card__cta {
-  margin-top: 0;
+.tool-card__offer .tool-card__actions {
+  margin-top: 20px;
 }
 
 .tool-card__alt {
@@ -717,8 +716,12 @@ html:has(.tool-dialog[open]) {
 /* Tablets: tuck the tree up beside the intro. */
 
 @media (min-width: 680px) and (max-width: 899px) {
+  .scene__intro {
+    max-width: 40ch;
+  }
+
   .tree {
-    margin-top: -110px;
+    margin-top: -64px;
     margin-right: 20px;
   }
 }
