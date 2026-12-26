@@ -74,21 +74,6 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
               </li>
             ))}
           </ul>
-
-          <h2 class="tool-list-title tool-list-title--gift">And one gift beside it</h2>
-          <div class="tool-list__item tool-list__item--gift">
-            <span class="tool-list__art" style={`--panel: var(--${ornaments[gift.ornament].panel})`}>
-              <Ornament name={gift.ornament} />
-            </span>
-            <div>
-              <h3 class="tool-list__name">
-                <a href={`#${gift.id}`} data-open-tool={gift.id}>
-                  {gift.name}
-                </a>
-              </h3>
-              <p class="tool-list__what">{gift.what}</p>
-            </div>
-          </div>
         </section>
       )
     }

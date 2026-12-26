@@ -28,8 +28,10 @@ export interface AiTool {
   note: string;
   /** Adds an “Ask me for a referral” email link next to the visit button. */
   referral?: boolean;
-  /** An extra invitation under the note, with buttons to email or message you. */
-  offer?: { title: string; text: string; cta: string; subject: string };
+  /** For cards without a url: a button that emails you, plus a LinkedIn link. */
+  contact?: { cta: string; subject: string };
+  /** A smaller note at the end of the card. */
+  extra?: { title: string; text: string };
   draft?: boolean;
 }
 
@@ -141,17 +143,19 @@ export const tools: AiTool[] = [
   },
 ];
 
-/** The gift box beside the tree: an idea, not a tool, so it isn’t counted in the progress. */
+/** The gift box beside the tree. It isn’t a tool, so it’s left out of the list and the progress. */
 export const gift: AiTool = {
-  id: "your-own-harness",
-  name: "Build your own harness",
+  id: "gift",
+  name: "A referral from me",
   ornament: "present",
-  what: "An idea rather than a product: workflows, skills, and agents tailored to how you work.",
-  note: "There are plenty of great tools out there, but no single setup works for every use case. Start with something you do repeatedly and build a workflow around it.",
-  offer: {
-    title: "Want to try Goldfish or Plink?",
-    text: "Reach out and I’ll send you a referral.",
+  what: "For Goldfish or Plink, whichever you’d like to try.",
+  note: "Tell me which one caught your eye and I’ll send it over.",
+  contact: {
     cta: "Ask me for a referral",
     subject: "Referral for Goldfish or Plink",
+  },
+  extra: {
+    title: "One more thing: build your own harness",
+    text: "No single setup works for everyone. Start with something you do repeatedly and build a workflow around it.",
   },
 };
