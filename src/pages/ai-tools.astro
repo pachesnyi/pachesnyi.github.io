@@ -15,7 +15,14 @@ const total = tools.length;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 ---
 
-<BaseLayout title={toolsPage.title} description={toolsPage.description} header={false} themeColor="#b0232d">
+<BaseLayout
+  title={toolsPage.title}
+  description={toolsPage.description}
+  image="/og-ai-tools.png"
+  imageAlt="A Christmas tree hung with ornaments shaped like AI tool logos, with a gift box beside it"
+  header={false}
+  themeColor="#b0232d"
+>
   <div class="tools">
     <section class="scene" data-tool-scene aria-labelledby="tools-title">
       <canvas class="snowfall" data-snowfall data-behind-dialog aria-hidden="true"></canvas>
@@ -66,7 +73,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
                   </h3>
                   <p class="tool-list__what">{tool.what}</p>
                   {tool.url && (
-                    <a class="tool-list__site" href={tool.url} target="_blank" rel="noopener noreferrer">
+                    <a class="tool-list__site" href={tool.url} target="_blank" rel="noopener noreferrer" data-umami-event={`Visit ${tool.name}`} data-umami-event-from="list">
                       {host(tool.url)}
                     </a>
                   )}
@@ -74,21 +81,6 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
               </li>
             ))}
           </ul>
-
-          <h2 class="tool-list-title tool-list-title--gift">And one gift beside it</h2>
-          <div class="tool-list__item tool-list__item--gift">
-            <span class="tool-list__art" style={`--panel: var(--${ornaments[gift.ornament].panel})`}>
-              <Ornament name={gift.ornament} />
-            </span>
-            <div>
-              <h3 class="tool-list__name">
-                <a href={`#${gift.id}`} data-open-tool={gift.id}>
-                  {gift.name}
-                </a>
-              </h3>
-              <p class="tool-list__what">{gift.what}</p>
-            </div>
-          </div>
         </section>
       )
     }

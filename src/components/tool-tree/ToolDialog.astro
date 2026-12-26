@@ -35,28 +35,30 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
             {tool.url && (
               <div class="tool-card__actions">
-                <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer">
+                <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer" data-umami-event={`Visit ${tool.name}`} data-umami-event-from="card">
                   Visit {host(tool.url)}
                 </a>
                 {tool.referral && (
-                  <a class="tool-card__alt" href={mail(`Referral for ${tool.name}`)}>
+                  <a class="tool-card__alt" href={mail(`Referral for ${tool.name}`)} data-umami-event="Ask for referral" data-umami-event-from={tool.name}>
                     Ask me for a referral
                   </a>
                 )}
               </div>
             )}
-            {tool.offer && (
-              <div class="tool-card__offer">
-                <h3 class="tool-card__offer-title">{tool.offer.title}</h3>
-                <p class="tool-card__offer-text">{tool.offer.text}</p>
-                <div class="tool-card__actions">
-                  <a class="tool-card__cta" href={mail(tool.offer.subject)}>
-                    {tool.offer.cta}
-                  </a>
-                  <a class="tool-card__alt" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                    or message me on LinkedIn
-                  </a>
-                </div>
+            {tool.contact && (
+              <div class="tool-card__actions">
+                <a class="tool-card__cta" href={mail(tool.contact.subject)} data-umami-event="Ask for referral" data-umami-event-from="Gift">
+                  {tool.contact.cta}
+                </a>
+                <a class="tool-card__alt" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-umami-event="Message on LinkedIn" data-umami-event-from="Gift">
+                  or message me on LinkedIn
+                </a>
+              </div>
+            )}
+            {tool.extra && (
+              <div class="tool-card__extra">
+                <h3 class="tool-card__extra-title">{tool.extra.title}</h3>
+                <p class="tool-card__extra-text">{tool.extra.text}</p>
               </div>
             )}
             {tool.draft && <p class="tool-card__draft">Draft, only visible in dev</p>}

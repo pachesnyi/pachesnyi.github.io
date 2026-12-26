@@ -53,4 +53,10 @@ Cloudflare Web Analytics is enabled when this environment variable is set:
 PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN=your-token
 ```
 
-In Netlify, add it under **Site configuration → Environment variables** and redeploy.
+Umami counts clicks on links that have a `data-umami-event` attribute, such as the product links on `/ai-tools/`. It is enabled when this one is set:
+
+```sh
+PUBLIC_UMAMI_WEBSITE_ID=your-website-id
+```
+
+In Netlify, add them under **Site configuration → Environment variables** and redeploy.

@@ -506,19 +506,6 @@ html:has(.tool-dialog[open]) .ornament__swing {
   font-weight: 600;
 }
 
-.tool-list-title--gift {
-  margin: 72px 0 32px;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-}
-
-.tool-list__item--gift {
-  max-width: 560px;
-}
-
-.tool-list__item--gift .tool-list__art {
-  padding-top: 19px;
-}
-
 /* Card */
 
 html:has(.tool-dialog[open]) {
@@ -623,25 +610,27 @@ html:has(.tool-dialog[open]) {
   color: var(--cta-text);
 }
 
-.tool-card__offer {
-  margin-top: 32px;
+.tool-card__extra {
+  margin-top: 40px;
   padding-top: 26px;
   border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
 }
 
-.tool-card__offer-title {
+.tool-card__extra-title {
   margin: 0;
   color: var(--title);
   font-family: var(--display);
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
-.tool-card__offer-text {
+.tool-card__extra-text {
+  max-width: 44ch;
   margin: 8px 0 0;
-  color: var(--text);
-  font-size: 1.25rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
 }
 
 .tool-card__actions {
@@ -650,10 +639,6 @@ html:has(.tool-dialog[open]) {
   align-items: center;
   gap: 14px 22px;
   margin-top: 30px;
-}
-
-.tool-card__offer .tool-card__actions {
-  margin-top: 20px;
 }
 
 .tool-card__alt {
