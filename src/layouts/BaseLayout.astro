@@ -44,6 +44,8 @@ const canonical = canonicalUrl ?? pageUrl;
 const imageUrl = new URL(image, Astro.site).href;
 const cloudflareAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
 const cloudflareBeaconConfig = JSON.stringify({ token: cloudflareAnalyticsToken });
+/** Counts link clicks: any link with a data-umami-event attribute. Runs on the live domain only. */
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 
 const navItems = [
   { href: "/blog/", label: "Articles" },
@@ -90,6 +92,18 @@ const navItems = [
           defer
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={cloudflareBeaconConfig}
+        />
+      )
+    }
+    {
+      umamiWebsiteId && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={umamiWebsiteId}
+          data-domains={Astro.site?.hostname}
+          data-exclude-hash="true"
         />
       )
     }

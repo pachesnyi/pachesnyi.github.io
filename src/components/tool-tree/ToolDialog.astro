@@ -35,11 +35,11 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
             {tool.url && (
               <div class="tool-card__actions">
-                <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer">
+                <a class="tool-card__cta" href={tool.url} target="_blank" rel="noopener noreferrer" data-umami-event={`Visit ${tool.name}`} data-umami-event-from="card">
                   Visit {host(tool.url)}
                 </a>
                 {tool.referral && (
-                  <a class="tool-card__alt" href={mail(`Referral for ${tool.name}`)}>
+                  <a class="tool-card__alt" href={mail(`Referral for ${tool.name}`)} data-umami-event="Ask for referral" data-umami-event-from={tool.name}>
                     Ask me for a referral
                   </a>
                 )}
@@ -47,10 +47,10 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
             )}
             {tool.contact && (
               <div class="tool-card__actions">
-                <a class="tool-card__cta" href={mail(tool.contact.subject)}>
+                <a class="tool-card__cta" href={mail(tool.contact.subject)} data-umami-event="Ask for referral" data-umami-event-from="Gift">
                   {tool.contact.cta}
                 </a>
-                <a class="tool-card__alt" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <a class="tool-card__alt" href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-umami-event="Message on LinkedIn" data-umami-event-from="Gift">
                   or message me on LinkedIn
                 </a>
               </div>
